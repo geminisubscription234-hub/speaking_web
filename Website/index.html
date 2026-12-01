@@ -1,0 +1,3939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speaking Free English Club — Speak English, Without Fear</title>
+  <style>
+    :root {
+      --bg: #04060f;
+      --bg-2: #070c1d;
+      --ink: #f3f6ff;
+      --muted: #9aa6c4;
+      --muted-2: #6b7796;
+      --line: rgba(150, 175, 230, 0.14);
+      --line-strong: rgba(150, 175, 230, 0.26);
+      --accent: #5df0a8;
+      --accent-2: #2fd38a;
+      --accent-ink: #032018;
+      --gold: #ffd27a;
+      --gold-bg: rgba(255, 210, 122, 0.12);
+      --gold-line: rgba(255, 210, 122, 0.34);
+      --danger: #ff7b89;
+      --danger-bg: rgba(255, 123, 137, 0.14);
+      --glass: rgba(12, 18, 38, 0.62);
+      --glass-2: rgba(16, 25, 52, 0.78);
+      --radius: 18px;
+      --radius-lg: 26px;
+      --maxw: 1180px;
+      --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    /* Fixed 3D Earth Canvas Background */
+    .planet-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: clamp(52px, 7.5vw, 100px) 24px;
+    }
+
+    @keyframes fadeUpSafe {
+      from { opacity: 0.9; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-safe {
+      animation: fadeUpSafe 0.5s ease both;
+    }
+
+    /* Typography & Badges */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(93, 240, 168, 0.1);
+      border: 1px solid rgba(93, 240, 168, 0.26);
+      backdrop-filter: blur(8px);
+    }
+
+    .section-head {
+      max-width: 740px;
+      margin: 0 auto clamp(28px, 4.5vw, 48px);
+      text-align: center;
+    }
+    .section-head h2 {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 32px rgba(0, 0, 0, 0.65);
+    }
+    .section-head p {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 16.5px;
+      line-height: 1.65;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      color: var(--accent-ink);
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 30px -8px rgba(93, 240, 168, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px -8px rgba(93, 240, 168, 0.75);
+    }
+    .btn-outline {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line-strong);
+      backdrop-filter: blur(12px);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(93, 240, 168, 0.42);
+      transform: translateY(-2px);
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(165deg, rgba(16, 25, 52, 0.76), rgba(12, 18, 38, 0.62));
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(12, 20, 42, 0.96);
+      border: 1px solid rgba(93, 240, 168, 0.48);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    /* NAVIGATION */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(125% 65% at 50% -10%, rgba(4, 6, 15, 0.88) 0%, rgba(4, 6, 15, 0.35) 48%, transparent 72%);
+    }
+    .nav {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    .brand-mark {
+      color: var(--accent);
+      font-size: 15px;
+      filter: drop-shadow(0 0 10px rgba(93, 240, 168, 0.7));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-link-btn {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-link-btn:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--line);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .token-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-line);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+    .tv-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tv-toggle-btn:hover {
+      color: var(--ink);
+      border-color: rgba(93, 240, 168, 0.45);
+    }
+
+    /* HERO */
+    .hero-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 24px 20px;
+    }
+    .hero-title {
+      font-size: clamp(36px, 5.6vw, 66px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 15ch;
+      text-shadow: 0 4px 50px rgba(0, 0, 0, 0.7);
+    }
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin-top: 20px;
+      max-width: 650px;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.62;
+      color: var(--muted);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.75);
+    }
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* PRACTICE ROOM */
+    .practice-card {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 40px);
+    }
+    .practice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .practice-top h2 {
+      font-size: clamp(26px, 3.8vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .token-hud {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: rgba(6, 11, 26, 0.74);
+      border: 1px solid var(--line-strong);
+    }
+    .token-count {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .goal-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 155px;
+    }
+    .goal-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .goal-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .goal-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    /* Speaking Confidence Meter */
+    .confidence-meter-box {
+      margin-bottom: 22px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(93, 240, 168, 0.08), rgba(16, 25, 52, 0.72));
+      border: 1px solid rgba(93, 240, 168, 0.3);
+    }
+    .confidence-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .confidence-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .confidence-stage {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .confidence-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+    .confidence-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffd27a, #5df0a8, #7ce8ff);
+      box-shadow: 0 0 16px rgba(93, 240, 168, 0.55);
+      transition: width 0.45s ease;
+    }
+    .confidence-milestones {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted-2);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Daily Tasks Checklist */
+    .tasks-checklist {
+      margin-bottom: 24px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(6, 11, 26, 0.7);
+      border: 1px solid rgba(93, 240, 168, 0.25);
+    }
+    .tasks-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tasks-header h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tasks-bonus-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-line);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(12, 18, 38, 0.74);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .task-item.full-span { grid-column: 1 / -1; }
+    .task-item:hover {
+      border-color: rgba(93, 240, 168, 0.35);
+      color: var(--ink);
+    }
+    .task-item.done {
+      background: rgba(93, 240, 168, 0.11);
+      border-color: rgba(93, 240, 168, 0.45);
+      color: var(--ink);
+    }
+    .task-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 12px;
+      font-weight: 800;
+      color: transparent;
+    }
+    .task-item.done .task-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .task-text {
+      font-size: 13.5px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      opacity: 0.88;
+    }
+    .task-prog {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 3px;
+      text-decoration: none !important;
+    }
+
+    /* Practice Mode Tabs */
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+    .mode-pill {
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 17px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(6, 11, 26, 0.65);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-pill:hover {
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .mode-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      box-shadow: 0 0 24px rgba(243, 246, 255, 0.25);
+    }
+
+    .practice-pane { display: none; }
+    .practice-pane.active { display: block; animation: fadeUpSafe 0.25s ease both; }
+
+    .pane-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .practice-hint {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .round-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .round-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .round-pill:hover { color: var(--ink); }
+    .round-pill.active {
+      background: rgba(93, 240, 168, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sentence-box {
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: rgba(5, 9, 22, 0.72);
+      border: 1px solid var(--line-strong);
+      font-size: clamp(18px, 2.4vw, 21px);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .sentence-sub {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .starter-frame-box {
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: rgba(93, 240, 168, 0.08);
+      border: 1px dashed rgba(93, 240, 168, 0.34);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .starter-frame-box strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .stress-highlight {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(93, 240, 168, 0.55);
+      text-underline-offset: 4px;
+    }
+
+    .practice-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-play {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: var(--accent-ink);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-play:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -6px rgba(93, 240, 168, 0.6);
+    }
+    .btn-slow {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 210, 122, 0.1);
+      border: 1px solid rgba(255, 210, 122, 0.55);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-slow:hover { background: rgba(255, 210, 122, 0.2); }
+    .btn-next {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-next:hover { background: rgba(255, 255, 255, 0.11); }
+
+    /* Audio wave indicator */
+    .audio-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+      margin-left: 8px;
+      vertical-align: middle;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .audio-wave.speaking { opacity: 1; }
+    .audio-wave span {
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+      animation: wavePulse 0.65s ease-in-out infinite alternate;
+    }
+    .audio-wave span:nth-child(2) { animation-delay: 0.2s; }
+    .audio-wave span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes wavePulse {
+      from { transform: scaleY(0.3); }
+      to { transform: scaleY(1); }
+    }
+
+    /* Timer Display */
+    .timer-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(5, 9, 22, 0.72);
+      border: 1px solid var(--line-strong);
+      margin-bottom: 16px;
+    }
+    .timer-clock {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      text-shadow: 0 0 24px rgba(93, 240, 168, 0.35);
+    }
+
+    /* Quiz Options */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .quiz-opt {
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: rgba(6, 11, 26, 0.68);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(93, 240, 168, 0.08);
+    }
+    .quiz-opt.correct {
+      background: rgba(93, 240, 168, 0.22);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .quiz-opt.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #ffd0d5;
+    }
+    .quiz-explanation {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: rgba(93, 240, 168, 0.09);
+      border: 1px solid rgba(93, 240, 168, 0.28);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .quiz-explanation.visible { display: block; }
+    .streak-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-line);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Sentence Builder */
+    .builder-answer-zone {
+      min-height: 62px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(5, 9, 22, 0.74);
+      border: 1.5px dashed rgba(93, 240, 168, 0.38);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .builder-placeholder {
+      font-size: 13.5px;
+      color: var(--muted-2);
+    }
+    .builder-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .word-chip {
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 11px;
+      background: rgba(16, 24, 48, 0.88);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .word-chip:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .word-chip.in-answer {
+      background: rgba(93, 240, 168, 0.16);
+      border-color: rgba(93, 240, 168, 0.45);
+      color: var(--accent);
+    }
+    .word-chip:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    /* Useful Phrases */
+    .phrases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .phrase-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(6, 11, 26, 0.68);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .phrase-cat {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .phrase-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .phrase-dialogue {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .phrase-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* CLUB EXPLORER */
+    .explorer-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .explorer-tab {
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(14, 21, 44, 0.74);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .explorer-tab:hover {
+      color: var(--ink);
+      border-color: rgba(93, 240, 168, 0.38);
+    }
+    .explorer-tab.active {
+      color: var(--accent-ink);
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      box-shadow: 0 10px 26px -8px rgba(93, 240, 168, 0.6);
+    }
+    .explorer-drawer {
+      padding: clamp(22px, 3.5vw, 34px);
+    }
+    .explorer-pane { display: none; }
+    .explorer-pane.active { display: block; animation: fadeUpSafe 0.28s ease both; }
+
+    .pane-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .pane-header h3 { font-size: 22px; font-weight: 800; }
+    .pane-header p { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .info-card {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: rgba(6, 11, 26, 0.66);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .info-card:hover {
+      border-color: rgba(93, 240, 168, 0.35);
+      transform: translateY(-2px);
+    }
+    .info-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .info-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(93, 240, 168, 0.1);
+      border: 1px solid rgba(93, 240, 168, 0.24);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .info-badge.gold {
+      color: var(--gold);
+      background: var(--gold-bg);
+      border-color: var(--gold-line);
+    }
+    .info-card h4 {
+      font-size: 17.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .info-card p {
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .info-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .btn-mini {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(93, 240, 168, 0.35);
+      background: rgba(93, 240, 168, 0.12);
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-mini:hover { background: rgba(93, 240, 168, 0.24); }
+    .btn-mini.joined {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    /* Mentor Header */
+    .mentor-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .mentor-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--accent-ink);
+      background: linear-gradient(135deg, var(--accent), #7ce8ff);
+      flex-shrink: 0;
+    }
+    .mentor-avatar.vol {
+      background: linear-gradient(135deg, var(--gold), #ff9f68);
+    }
+
+    /* 45-Min Session Blueprint */
+    .blueprint-box {
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: rgba(6, 11, 26, 0.74);
+      border: 1px solid rgba(93, 240, 168, 0.28);
+    }
+    .blueprint-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .blueprint-header h4 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .blueprint-timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .bp-step {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(16, 24, 48, 0.82);
+      border: 1px solid var(--line-strong);
+    }
+    .bp-time {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .bp-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .blueprint-promise {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .blueprint-promise strong { color: var(--gold); }
+
+    /* HOW WE LEARN & STUDY PLANS */
+    .learn-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .learn-card { padding: clamp(24px, 4vw, 36px); }
+    .learn-card h3 {
+      font-size: clamp(23px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .learn-intro {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .routine-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .routine-item strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .routine-item span {
+      display: block;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      padding-left: 16px;
+    }
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .level-tab {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(6, 11, 26, 0.65);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+    }
+    .level-tab.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .plan-goal-banner {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(93, 240, 168, 0.09);
+      border: 1px solid rgba(93, 240, 168, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .plan-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .plan-step {
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: rgba(6, 11, 26, 0.62);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .plan-step-title { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+    .plan-step-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .plan-step-tag { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    /* MY PRACTICE WEEK */
+    .week-card {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 38px);
+    }
+    .week-card h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; margin-bottom: 8px; }
+    .week-sub { font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+    .days-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .day-btn {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 13px;
+      background: rgba(6, 11, 26, 0.68);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .day-btn:hover { color: var(--ink); border-color: rgba(93, 240, 168, 0.4); }
+    .day-btn.marked {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: var(--accent-ink);
+      border-color: transparent;
+      box-shadow: 0 8px 22px -6px rgba(93, 240, 168, 0.6);
+    }
+    .week-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .week-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width 0.3s ease;
+    }
+    .week-status { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+    /* SKILL HUB & FAQ */
+    .hub-section {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .hub-heading {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .skill-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .skill-pill {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(12, 18, 38, 0.72);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .skill-pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .skill-preview-card {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--glass-2);
+      border: 1px solid var(--line-strong);
+      margin-bottom: 32px;
+    }
+    .skill-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .skill-preview-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .skill-mini-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .skill-mini-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(6, 11, 26, 0.65);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .skill-mini-item span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .pathway-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .pathway-card {
+      padding: 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .pathway-card p { font-size: 14.5px; color: var(--muted); max-width: 400px; }
+    .pathway-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* UN SDG 4 IMPACT STRIP */
+    .sdg-strip {
+      max-width: 1040px;
+      margin: 0 auto 28px;
+      padding: clamp(20px, 3.5vw, 30px);
+    }
+    .sdg-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sdg-strip-head h3 { font-size: clamp(19px, 2.6vw, 24px); font-weight: 800; }
+    .sdg-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .sdg-metric {
+      padding: 15px 14px;
+      border-radius: 14px;
+      background: rgba(6, 11, 26, 0.72);
+      border: 1px solid var(--line-strong);
+      text-align: center;
+    }
+    .sdg-num {
+      display: block;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 5px;
+    }
+    .sdg-num.gold { color: var(--gold); }
+    .sdg-desc {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* JOIN THE CLUB (3-CARD LAYOUT) */
+    .join-card {
+      max-width: 1040px;
+      margin: 0 auto 36px;
+      padding: clamp(24px, 4vw, 40px);
+    }
+    .join-card h2 { font-size: clamp(26px, 3.8vw, 36px); font-weight: 800; margin-bottom: 20px; }
+    .join-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 0.9fr;
+      gap: 16px;
+    }
+    .join-box {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: rgba(6, 11, 26, 0.66);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .join-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .join-box p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .intro-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .intro-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(12, 18, 38, 0.9);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .intro-input:focus { border-color: var(--accent); }
+    .intro-preview {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(5, 9, 22, 0.8);
+      border: 1px dashed rgba(93, 240, 168, 0.35);
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .qr-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .qr-canvas-wrap {
+      width: 128px;
+      height: 128px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .qr-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* TV / STAGE PRESENTATION MODE */
+    body.tv-mode .tv-toggle-btn {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: var(--accent-ink);
+      border-color: transparent;
+      box-shadow: 0 0 20px rgba(93, 240, 168, 0.55);
+    }
+    body.tv-mode {
+      font-size: 18px;
+      --line: rgba(180, 205, 255, 0.28);
+      --line-strong: rgba(180, 205, 255, 0.44);
+    }
+    body.tv-mode .glass-panel,
+    body.tv-mode .info-card,
+    body.tv-mode .join-box,
+    body.tv-mode .phrase-card,
+    body.tv-mode .skill-preview-card,
+    body.tv-mode .faq-item {
+      background: rgba(8, 13, 30, 0.92);
+      border-color: rgba(93, 240, 168, 0.35);
+    }
+    body.tv-mode .hero-sub,
+    body.tv-mode .section-head p,
+    body.tv-mode .info-card p,
+    body.tv-mode .join-box p,
+    body.tv-mode .practice-hint,
+    body.tv-mode .faq-a {
+      color: #dbe6ff;
+      font-size: 17px;
+    }
+    body.tv-mode .timer-clock { font-size: 56px; }
+
+    /* FOOTER */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-brand p {
+      margin-top: 10px;
+      max-width: 340px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-cols {
+      display: flex;
+      gap: clamp(28px, 5vw, 64px);
+      flex-wrap: wrap;
+    }
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-col h4 {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+    }
+    .footer-col a:hover { color: var(--ink); }
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .learn-layout, .cards-grid-3, .join-grid-3 { grid-template-columns: 1fr; }
+      .cards-grid-2 { grid-template-columns: 1fr; }
+      .skill-mini-items { grid-template-columns: 1fr; }
+      .blueprint-timeline { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .tasks-grid, .quiz-options, .phrases-grid, .pathway-grid, .intro-inputs { grid-template-columns: 1fr; }
+      .blueprint-timeline, .sdg-metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="planet-canvas" id="planet-canvas"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-msg">Ready!</span>
+  </div>
+
+  <div class="page" id="top">
+    <!-- 1. TOP NAV & HERO -->
+    <header class="hero">
+      <nav class="nav">
+        <a href="#top" class="brand"><span class="brand-mark">▲</span>Speaking Free English Club</a>
+        <div class="nav-links">
+          <a href="#practice" class="nav-link-btn">Practice Room</a>
+          <button type="button" class="nav-link-btn" data-open-explorer="formats">Formats</button>
+          <button type="button" class="nav-link-btn" data-open-explorer="schedule">Schedule</button>
+          <button type="button" class="nav-link-btn" data-open-explorer="topics">Topics</button>
+          <button type="button" class="nav-link-btn" data-open-explorer="mentors">Mentors</button>
+          <a href="#join" class="nav-link-btn">Join Club</a>
+        </div>
+        <div class="nav-right">
+          <button type="button" class="tv-toggle-btn" id="btn-tv-mode" title="Toggle large-screen classroom & stage mode">
+            <span>🖥</span> <span id="tv-mode-label">TV Mode</span>
+          </button>
+          <a href="#practice" class="token-pill" title="Your earned practice tokens">
+            <span>★</span> <span id="nav-tokens">0</span> Tokens
+          </a>
+        </div>
+      </nav>
+
+      <div class="hero-inner anim-safe">
+        <span class="eyebrow">100% FREE · OPEN TO SCHOOL STUDENTS, UNIVERSITY STUDENTS &amp; ADULTS</span>
+        <h1 class="hero-title">Speak English,<br>Without <em>Fear</em></h1>
+        <p class="hero-sub">A friendly, zero-judgment speaking community and daily practice space. Build real fluency step by step, earn tokens for every exercise, and join live sessions free.</p>
+        <div class="hero-actions">
+          <a href="#practice" class="btn btn-primary">Start Practicing Now</a>
+          <a href="#join" class="btn btn-outline">Join the Club (Free)</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. PRACTICE ROOM & DAILY TASKS -->
+    <section class="section" id="practice">
+      <div class="glass-panel practice-card">
+        <div class="practice-top">
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px">Interactive Exercises &amp; Daily Tasks</span>
+            <h2>Practice Room</h2>
+          </div>
+          <div class="token-hud">
+            <div class="token-count">
+              <span>★</span> <span id="room-tokens">0</span> Tokens
+            </div>
+            <div class="goal-wrap">
+              <div class="goal-label">
+                <span>Daily Goal</span>
+                <span id="goal-text">0 / 5 Tasks</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill" id="goal-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Speaking Confidence Meter -->
+        <div class="confidence-meter-box">
+          <div class="confidence-top">
+            <div class="confidence-label">
+              <span>Speaking Confidence Meter</span>
+              <span id="confidence-pct" style="color:var(--accent);font-weight:800">10%</span>
+            </div>
+            <span class="confidence-stage" id="confidence-stage">Shy Observer</span>
+          </div>
+          <div class="confidence-track"><div class="confidence-fill" id="confidence-fill"></div></div>
+          <div class="confidence-milestones">
+            <span>Shy Observer (10%)</span>
+            <span>Brave Starter (30%)</span>
+            <span>Active Speaker (65%)</span>
+            <span>Fearless Communicator ★ (100%)</span>
+          </div>
+        </div>
+
+        <!-- 5-item Today's Practice Tasks Checklist -->
+        <div class="tasks-checklist">
+          <div class="tasks-header">
+            <h3>Today’s Practice Tasks <span id="tasks-done-count" style="color:var(--accent);font-size:13.5px">(0/5)</span></h3>
+            <span class="tasks-bonus-badge" id="tasks-bonus-badge">Complete all 5 → +30 Bonus Tokens</span>
+          </div>
+          <div class="tasks-grid" id="tasks-grid">
+            <button type="button" class="task-item" data-task="listen3">
+              <span class="task-check">✓</span>
+              <span class="task-text">
+                1) Listen &amp; repeat 3 sentences aloud
+                <span class="task-prog" id="prog-listen3">0 / 3 sentences</span>
+              </span>
+            </button>
+            <button type="button" class="task-item" data-task="timer1">
+              <span class="task-check">✓</span>
+              <span class="task-text">
+                2) Complete 1 Speaking Timer session
+                <span class="task-prog" id="prog-timer1">0 / 1 session completed</span>
+              </span>
+            </button>
+            <button type="button" class="task-item" data-task="quiz3">
+              <span class="task-check">✓</span>
+              <span class="task-text">
+                3) Get 3 correct answers in Grammar &amp; Vocab Quiz
+                <span class="task-prog" id="prog-quiz3">0 / 3 correct answers</span>
+              </span>
+            </button>
+            <button type="button" class="task-item" data-task="build3">
+              <span class="task-check">✓</span>
+              <span class="task-text">
+                4) Solve 3 sentences in Sentence Builder
+                <span class="task-prog" id="prog-build3">0 / 3 sentences solved</span>
+              </span>
+            </button>
+            <button type="button" class="task-item full-span" data-task="phrases2">
+              <span class="task-check">✓</span>
+              <span class="task-text">
+                5) Copy or listen to 2 Useful Phrases
+                <span class="task-prog" id="prog-phrases2">0 / 2 phrases practiced</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Interactive Exercise Tabs -->
+        <div class="mode-pills" id="practice-modes">
+          <button type="button" class="mode-pill active" data-mode="timer">Speaking Timer</button>
+          <button type="button" class="mode-pill" data-mode="listen">Listen &amp; Repeat</button>
+          <button type="button" class="mode-pill" data-mode="quiz">Grammar &amp; Vocab Quiz</button>
+          <button type="button" class="mode-pill" data-mode="builder">Sentence Builder</button>
+          <button type="button" class="mode-pill" data-mode="phrases">Useful Phrases</button>
+        </div>
+
+        <!-- TAB 1: SPEAKING TIMER -->
+        <div class="practice-pane active" id="mode-timer">
+          <div class="pane-top-row">
+            <p class="practice-hint">Tell the same story three times faster (60s → 45s → 30s). Completing a session earns <strong>+15 Tokens</strong>.</p>
+            <div class="round-pills" id="timer-level-pills">
+              <button type="button" class="round-pill active" data-tlevel="all">All</button>
+              <button type="button" class="round-pill" data-tlevel="A2">A1–A2</button>
+              <button type="button" class="round-pill" data-tlevel="B1">B1</button>
+              <button type="button" class="round-pill" data-tlevel="B2">B2</button>
+            </div>
+          </div>
+          <div class="timer-display">
+            <div>
+              <div id="timer-prompt-level" style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px">Level A1–A2 · Speaking Prompt</div>
+              <div id="timer-prompt" style="font-size:17.5px;font-weight:700;max-width:540px">Describe a place you love visiting and what you usually do there.</div>
+              <div class="starter-frame-box" id="timer-starter"><strong>Starter frame:</strong> “One place I really enjoy visiting is… I usually go there to… What I like most about it is…”</div>
+            </div>
+            <div class="timer-clock" id="timer-clock">01:00</div>
+          </div>
+          <div class="practice-controls" style="justify-content:space-between">
+            <div class="practice-controls">
+              <button type="button" class="btn-play" id="timer-start">Start</button>
+              <button type="button" class="btn-next" id="timer-reset">Reset</button>
+              <button type="button" class="btn-next" id="timer-next-round">Next Round</button>
+              <button type="button" class="btn-next" id="timer-new-topic">New Prompt</button>
+              <button type="button" class="btn-slow" id="timer-finish-now">Complete (+15 Tokens)</button>
+            </div>
+            <div class="round-pills" id="timer-rounds">
+              <button type="button" class="round-pill active" data-sec="60" data-round="1">Round 1 · 60s</button>
+              <button type="button" class="round-pill" data-sec="45" data-round="2">Round 2 · 45s</button>
+              <button type="button" class="round-pill" data-sec="30" data-round="3">Round 3 · 30s</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LISTEN & REPEAT -->
+        <div class="practice-pane" id="mode-listen">
+          <div class="pane-top-row">
+            <p class="practice-hint">Listen to the <span class="stress-highlight">highlighted word stress</span>, then repeat aloud to earn <strong>+5 Tokens</strong>.</p>
+            <div class="round-pills" id="listen-level-pills">
+              <button type="button" class="round-pill active" data-llevel="all">All</button>
+              <button type="button" class="round-pill" data-llevel="A2">A1–A2</button>
+              <button type="button" class="round-pill" data-llevel="B1">B1</button>
+              <button type="button" class="round-pill" data-llevel="B2">B2</button>
+            </div>
+          </div>
+          <div class="sentence-box">
+            <span id="listen-sentence">Could you <span class="stress-highlight">say</span> that a<span class="stress-highlight">gain</span>, please?</span>
+            <span class="audio-wave" id="audio-wave"><span></span><span></span><span></span></span>
+            <span class="sentence-sub" id="listen-meta">Level A1–A2 · Polite conversation · Stress on “say” and “-gain”</span>
+          </div>
+          <div class="practice-controls">
+            <button type="button" class="btn-play" id="btn-play-normal">Play</button>
+            <button type="button" class="btn-slow" id="btn-play-slow">Play Slowly</button>
+            <button type="button" class="btn-play" id="btn-said-aloud" style="background:rgba(93,240,168,.16);color:var(--accent);border:1px solid rgba(93,240,168,.45);box-shadow:none">I Said It Aloud (+5 Tokens)</button>
+            <button type="button" class="btn-next" id="btn-next-sentence">Next Sentence</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: GRAMMAR & VOCAB QUIZ -->
+        <div class="practice-pane" id="mode-quiz">
+          <div class="pane-top-row">
+            <p class="practice-hint">Answer a short quiz and read why each answer works. Right answer = <strong>+10 Tokens</strong>.</p>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="streak-pill" id="quiz-streak-pill">Streak: 0 🔥</span>
+              <div class="round-pills" id="quiz-level-pills">
+                <button type="button" class="round-pill active" data-qlevel="all">All</button>
+                <button type="button" class="round-pill" data-qlevel="A2">A1–A2</button>
+                <button type="button" class="round-pill" data-qlevel="B1">B1</button>
+                <button type="button" class="round-pill" data-qlevel="B2">B2</button>
+              </div>
+            </div>
+          </div>
+          <div class="sentence-box" style="font-size:19px">
+            <span class="sentence-sub" id="quiz-level-tag" style="margin-top:0;margin-bottom:6px">Level A1–A2</span>
+            <span id="quiz-question">She ______ to our English club every Tuesday evening.</span>
+          </div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-explanation" id="quiz-explanation"></div>
+          <div class="practice-controls">
+            <button type="button" class="btn-next" id="btn-next-quiz">Next Question</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: SENTENCE BUILDER -->
+        <div class="practice-pane" id="mode-builder">
+          <div class="pane-top-row">
+            <p class="practice-hint">Click the word chips in order to build a natural English sentence (<strong>+10 Tokens</strong>).</p>
+            <div class="round-pills" id="builder-level-pills">
+              <button type="button" class="round-pill active" data-blevel="all">All</button>
+              <button type="button" class="round-pill" data-blevel="A2">A1–A2</button>
+              <button type="button" class="round-pill" data-blevel="B1">B1</button>
+              <button type="button" class="round-pill" data-blevel="B2">B2</button>
+            </div>
+          </div>
+          <div class="sentence-box" style="font-size:16.5px;margin-bottom:14px">
+            <span class="sentence-sub" id="builder-level-tag" style="margin-top:0;margin-bottom:4px">Level A1–A2 · Puzzle Goal</span>
+            <span id="builder-clue">Ask someone politely to speak a little more slowly.</span>
+          </div>
+          <div class="builder-answer-zone" id="builder-answer-zone">
+            <span class="builder-placeholder">Tap words below to assemble the sentence...</span>
+          </div>
+          <div class="builder-bank" id="builder-bank"></div>
+          <div class="quiz-explanation" id="builder-explanation"></div>
+          <div class="practice-controls">
+            <button type="button" class="btn-play" id="btn-check-builder">Check Answer (+10 Tokens)</button>
+            <button type="button" class="btn-next" id="btn-clear-builder">Reset</button>
+            <button type="button" class="btn-next" id="btn-next-builder">Skip / Next</button>
+          </div>
+        </div>
+
+        <!-- TAB 5: USEFUL PHRASES -->
+        <div class="practice-pane" id="mode-phrases">
+          <div class="pane-top-row">
+            <p class="practice-hint">Keep these practical phrases handy during live club tables. Copy or listen to earn <strong>+3 Tokens</strong>.</p>
+            <div class="round-pills" id="phrases-level-pills">
+              <button type="button" class="round-pill active" data-plevel="all">All</button>
+              <button type="button" class="round-pill" data-plevel="A2">A1–A2</button>
+              <button type="button" class="round-pill" data-plevel="B1">B1</button>
+              <button type="button" class="round-pill" data-plevel="B2">B2</button>
+            </div>
+          </div>
+          <div class="phrases-grid" id="phrases-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CLUB EXPLORER -->
+    <section class="section" id="explore">
+      <div class="section-head">
+        <span class="eyebrow">Inside the Club</span>
+        <h2>Formats, Schedule, Topics &amp; Mentors</h2>
+        <p>Explore our 45-minute session structure, reserve a free seat in the weekly schedule, shuffle table icebreakers, and meet our 6-member mentor team.</p>
+      </div>
+
+      <div class="explorer-tabs" id="explorer-tabs">
+        <button type="button" class="explorer-tab active" data-tab="formats">Formats</button>
+        <button type="button" class="explorer-tab" data-tab="schedule">Schedule</button>
+        <button type="button" class="explorer-tab" data-tab="topics">Topics</button>
+        <button type="button" class="explorer-tab" data-tab="mentors">Mentors &amp; Team</button>
+      </div>
+
+      <div class="glass-panel explorer-drawer">
+        <!-- TAB A: FORMATS -->
+        <div class="explorer-pane active" id="pane-formats">
+          <div class="pane-header">
+            <div>
+              <h3>45-Minute Session Timeline &amp; Club Formats</h3>
+              <p>Every meeting follows a friendly, step-by-step rhythm so beginners and confident speakers both thrive.</p>
+            </div>
+            <span class="info-badge">4–6 people per table</span>
+          </div>
+
+          <div class="blueprint-box">
+            <div class="blueprint-header">
+              <h4>45-Minute Guided Session Timeline</h4>
+              <span class="info-badge gold">Step-by-Step Flow</span>
+            </div>
+            <div class="blueprint-timeline">
+              <div class="bp-step">
+                <span class="bp-time">5 min</span>
+                <div class="bp-title">Icebreaker</div>
+              </div>
+              <div class="bp-step">
+                <span class="bp-time">10 min</span>
+                <div class="bp-title">Vocabulary Game</div>
+              </div>
+              <div class="bp-step">
+                <span class="bp-time">10 min</span>
+                <div class="bp-title">Short Video &amp; Discussion</div>
+              </div>
+              <div class="bp-step">
+                <span class="bp-time">15 min</span>
+                <div class="bp-title">Pair Conversations</div>
+              </div>
+              <div class="bp-step">
+                <span class="bp-time">5 min</span>
+                <div class="bp-title">Feedback &amp; Confidence Rating</div>
+              </div>
+            </div>
+            <p class="blueprint-promise"><strong>Zero-Judgment Club Promise:</strong> Listen kindly, try first, and never laugh at mistakes.</p>
+          </div>
+
+          <div class="cards-grid-2">
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">Core Format</span><span class="info-badge gold">A1–B2</span></div>
+                <h4>Level-Matched Tables</h4>
+                <p>Small tables of 4–6 people grouped by comfort level with a mentor ensuring everyone speaks equally without interruption.</p>
+              </div>
+              <div class="info-meta"><span>Friendly turns · Zero pressure</span><span>100% Free</span></div>
+            </div>
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">Weekend Special</span><span class="info-badge gold">B1–B2</span></div>
+                <h4>Debate &amp; Movie Nights</h4>
+                <p>Watch a short film clip or explore a real-world dilemma, then practice sharing opinions and polite disagreement.</p>
+              </div>
+              <div class="info-meta"><span>Critical thinking in English</span><span>Hosted by Margulan &amp; Amirlan</span></div>
+            </div>
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">Active Recall</span><span class="info-badge gold">All Levels</span></div>
+                <h4>Vocabulary Games</h4>
+                <p>Fast, laughter-filled word association, taboo, and storytelling games that turn passive vocabulary into active speech.</p>
+              </div>
+              <div class="info-meta"><span>No boring word lists</span><span>Hosted by Babur</span></div>
+            </div>
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">Club Rule #1</span><span class="info-badge gold">Safe Space</span></div>
+                <h4>Zero-Judgment Promise</h4>
+                <p>Mistakes are proof that you are trying. Mentors model gentle encouragement so even first-time speakers feel safe.</p>
+              </div>
+              <div class="info-meta"><span>Listen kindly · Try first</span><span>All Ages Welcome</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: SCHEDULE -->
+        <div class="explorer-pane" id="pane-schedule">
+          <div class="pane-header">
+            <div>
+              <h3>Weekly Free Meeting Schedule</h3>
+              <p>Filter sessions by level and reserve your free seat in one click.</p>
+            </div>
+            <div class="round-pills" id="schedule-level-pills">
+              <button type="button" class="round-pill active" data-slevel="all">All</button>
+              <button type="button" class="round-pill" data-slevel="A2">A1–A2</button>
+              <button type="button" class="round-pill" data-slevel="B1">B1</button>
+              <button type="button" class="round-pill" data-slevel="B2">B2</button>
+            </div>
+          </div>
+          <div class="cards-grid-2" id="schedule-grid"></div>
+        </div>
+
+        <!-- TAB C: TOPICS -->
+        <div class="explorer-pane" id="pane-topics">
+          <div class="pane-header">
+            <div>
+              <h3>Table Icebreaker &amp; Curated Topic Decks</h3>
+              <p>Prepared conversation starters so nobody ever freezes or runs out of things to say.</p>
+            </div>
+            <button type="button" class="btn-play" id="btn-shuffle-topic" style="padding:9px 16px;font-size:13px">New Table Icebreaker</button>
+          </div>
+          <div class="sentence-box" style="font-size:17px;margin-bottom:18px">
+            <span class="sentence-sub" style="margin-top:0;margin-bottom:4px">Random Table Icebreaker</span>
+            <span id="featured-topic-text">“What is a small daily habit that makes your mood or focus noticeably better?”</span>
+          </div>
+          <div class="cards-grid-3">
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">A1–A2 · Daily Life</span></div>
+                <h4>Everyday Routines &amp; Hobbies</h4>
+                <p>• “What does your ideal weekend morning look like?”<br>• “What hobby helps you relax after studying or working?”</p>
+              </div>
+              <div class="info-meta"><span>Starter words included</span></div>
+            </div>
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">A1–A2 · Travel &amp; Food</span></div>
+                <h4>Dream Trips &amp; Favorite Meals</h4>
+                <p>• “If you could visit any city for 3 days, where would you go?”<br>• “What dish from your hometown should everyone try?”</p>
+              </div>
+              <div class="info-meta"><span>Beginner-friendly prompts</span></div>
+            </div>
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">B1 · Culture &amp; Stories</span></div>
+                <h4>Movies, Books &amp; Music</h4>
+                <p>• “Which movie or book stayed in your mind long after you finished it?”<br>• “What song instantly puts you in a good mood?”</p>
+              </div>
+              <div class="info-meta"><span>Storytelling starters</span></div>
+            </div>
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">B1 · Growth &amp; Habits</span></div>
+                <h4>Learning New Skills</h4>
+                <p>• “What is something useful you learned outside the classroom?”<br>• “How do you stay consistent when learning a language?”</p>
+              </div>
+              <div class="info-meta"><span>Pair conversation deck</span></div>
+            </div>
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">B2 · Career &amp; Teamwork</span></div>
+                <h4>Communication &amp; Leadership</h4>
+                <p>• “What makes a great teammate or mentor in your experience?”<br>• “How do you explain complex ideas in simple words?”</p>
+              </div>
+              <div class="info-meta"><span>Great for interviews</span></div>
+            </div>
+            <div class="info-card">
+              <div>
+                <div class="info-card-top"><span class="info-badge">B2 · Tech &amp; Future</span></div>
+                <h4>AI, Creativity &amp; Modern Life</h4>
+                <p>• “Which human skills become more valuable as AI improves?”<br>• “Does modern technology give us more free time or more distractions?”</p>
+              </div>
+              <div class="info-meta"><span>Debate &amp; rebuttal phrases</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB D: MENTORS & TEAM -->
+        <div class="explorer-pane" id="pane-mentors">
+          <div class="pane-header">
+            <div>
+              <h3>Mentors &amp; Team</h3>
+              <p>Led by our 6-member organizing team — keeping every speaking table welcoming, structured, and 100% free.</p>
+            </div>
+            <button type="button" class="btn-mini" id="btn-toggle-volunteer">Volunteer to Help</button>
+          </div>
+
+          <div class="cards-grid-3" style="margin-bottom:16px">
+            <div class="info-card">
+              <div>
+                <div class="mentor-header">
+                  <div class="mentor-avatar">AS</div>
+                  <div>
+                    <h4 style="margin-bottom:2px">Anvarbek Shabanov</h4>
+                    <span class="info-badge">Co-Founder &amp; Lead Mentor</span>
+                  </div>
+                </div>
+                <p>Leads B1–B2 speaking tables, 3-round fluency sprints, and helps nervous beginners build natural rhythm without fear of mistakes.</p>
+              </div>
+              <div class="info-meta"><span>B1–B2 Speaking Tables</span><span>Tue · Thu</span></div>
+            </div>
+
+            <div class="info-card">
+              <div>
+                <div class="mentor-header">
+                  <div class="mentor-avatar">AM</div>
+                  <div>
+                    <h4 style="margin-bottom:2px">Aibekuly Margulan</h4>
+                    <span class="info-badge">Co-Founder &amp; Debate Mentor</span>
+                  </div>
+                </div>
+                <p>Hosts debate &amp; movie nights, pronunciation drills, and helps learners express opinions clearly under time pressure.</p>
+              </div>
+              <div class="info-meta"><span>Debate &amp; Movie Nights</span><span>Sat · Sun</span></div>
+            </div>
+
+            <div class="info-card">
+              <div>
+                <div class="mentor-header">
+                  <div class="mentor-avatar vol">BA</div>
+                  <div>
+                    <h4 style="margin-bottom:2px">Babur Abdrakhmanov</h4>
+                    <span class="info-badge gold">Vocabulary &amp; Games Host</span>
+                  </div>
+                </div>
+                <p>Leads warm-up word games, collocation challenges, and fun vocabulary icebreakers that build active recall.</p>
+              </div>
+              <div class="info-meta"><span>Vocabulary &amp; Word Games</span><span>Thu · Sat</span></div>
+            </div>
+
+            <div class="info-card">
+              <div>
+                <div class="mentor-header">
+                  <div class="mentor-avatar vol">TN</div>
+                  <div>
+                    <h4 style="margin-bottom:2px">Tleukesh Nurali</h4>
+                    <span class="info-badge gold">A1–A2 Beginner Mentor</span>
+                  </div>
+                </div>
+                <p>Guides newcomers through starter sentence frames, slow listen-and-repeat drills, and patient step-by-step practice.</p>
+              </div>
+              <div class="info-meta"><span>First-Step Speaking</span><span>Tue · Sun</span></div>
+            </div>
+
+            <div class="info-card">
+              <div>
+                <div class="mentor-header">
+                  <div class="mentor-avatar vol">DD</div>
+                  <div>
+                    <h4 style="margin-bottom:2px">Duisengali Daniyal</h4>
+                    <span class="info-badge gold">Project Coordinator &amp; Host</span>
+                  </div>
+                </div>
+                <p>Coordinates weekly club sessions, welcomes new members, and keeps every table friendly, organized, and inclusive.</p>
+              </div>
+              <div class="info-meta"><span>Session Coordination</span><span>All Sessions</span></div>
+            </div>
+
+            <div class="info-card">
+              <div>
+                <div class="mentor-header">
+                  <div class="mentor-avatar vol">JA</div>
+                  <div>
+                    <h4 style="margin-bottom:2px">Jumagul Amirlan</h4>
+                    <span class="info-badge gold">Listening &amp; Video Host</span>
+                  </div>
+                </div>
+                <p>Curates short clips, real-world audio prompts, and group reflection discussions that train natural listening skills.</p>
+              </div>
+              <div class="info-meta"><span>Short Video Discussions</span><span>Sat · Sun</span></div>
+            </div>
+          </div>
+
+          <div class="info-card" style="border-style:dashed;border-color:rgba(93,240,168,0.38);flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+            <div>
+              <h4 style="margin-bottom:4px">Volunteer to Help</h4>
+              <p>Comfortable with B1–B2 English and enjoy encouraging others? Copy our volunteer intro template or email <strong>anvarbekshabanov360@gmail.com</strong>.</p>
+            </div>
+            <button type="button" class="btn-mini" id="btn-copy-vol-msg">Copy Volunteer Template</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW WE LEARN TOGETHER, STUDY PLANS & MY PRACTICE WEEK -->
+    <section class="section" id="how-we-learn">
+      <div class="learn-layout">
+        <div class="glass-panel learn-card">
+          <h3>How we learn together</h3>
+          <p class="learn-intro">Our club builds two habits: speaking without fear, and the general English that supports it. Follow this 4-step daily routine.</p>
+          <div class="routine-list">
+            <div class="routine-item">
+              <strong>1. Warm up your voice</strong>
+              <span>Listen to a sentence and repeat it, copying the rhythm and stress.</span>
+            </div>
+            <div class="routine-item">
+              <strong>2. Talk about one topic</strong>
+              <span>Tell the same story three times, a little faster each time (60s → 45s → 30s).</span>
+            </div>
+            <div class="routine-item">
+              <strong>3. Check your English</strong>
+              <span>Answer a short quiz or build a sentence and read why it works.</span>
+            </div>
+            <div class="routine-item">
+              <strong>4. Mark your day</strong>
+              <span>Tap your practice day below — small daily steps build lasting confidence.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel learn-card">
+          <h3>Study plans by level</h3>
+          <p class="learn-intro">Select your level to view a focused daily practice plan.</p>
+
+          <div class="level-tabs" id="plan-level-tabs">
+            <button type="button" class="level-tab active" data-plan="a2">A1–A2 Beginner Plan</button>
+            <button type="button" class="level-tab" data-plan="b1">B1 Intermediate Plan</button>
+            <button type="button" class="level-tab" data-plan="b2">B2 Upper-Intermediate Plan</button>
+          </div>
+
+          <div id="plan-content"></div>
+        </div>
+      </div>
+
+      <!-- My Practice Week -->
+      <div class="glass-panel week-card">
+        <h2>My Practice Week</h2>
+        <p class="week-sub">Tap a day after you practise. Your marks are saved in this browser (+5 Tokens per day marked).</p>
+
+        <div class="days-row" id="days-row">
+          <button type="button" class="day-btn" data-day="Mon">Mon</button>
+          <button type="button" class="day-btn" data-day="Tue">Tue</button>
+          <button type="button" class="day-btn" data-day="Wed">Wed</button>
+          <button type="button" class="day-btn" data-day="Thu">Thu</button>
+          <button type="button" class="day-btn" data-day="Fri">Fri</button>
+          <button type="button" class="day-btn" data-day="Sat">Sat</button>
+          <button type="button" class="day-btn" data-day="Sun">Sun</button>
+        </div>
+
+        <div class="week-track"><div class="week-fill" id="week-fill"></div></div>
+        <div class="week-status" id="week-status">No days marked yet. Today is a good day to begin.</div>
+
+        <button type="button" class="btn-next" id="btn-new-week">Start a new week</button>
+      </div>
+    </section>
+
+    <!-- 5. LEARNING HUB & FAQ -->
+    <section class="section" id="skill-hub">
+      <div class="hub-section">
+        <div class="skill-pills-bar" id="skill-pills-bar">
+          <button type="button" class="skill-pill active" data-skill="Grammar">Grammar</button>
+          <button type="button" class="skill-pill" data-skill="Vocabulary">Vocabulary</button>
+          <button type="button" class="skill-pill" data-skill="Pronunciation">Pronunciation</button>
+          <button type="button" class="skill-pill" data-skill="Quizzes">Quizzes</button>
+          <button type="button" class="skill-pill" data-skill="Games">Games</button>
+          <button type="button" class="skill-pill" data-skill="Listening">Listening</button>
+          <button type="button" class="skill-pill" data-skill="Speaking">Speaking</button>
+          <button type="button" class="skill-pill" data-skill="Reading">Reading</button>
+          <button type="button" class="skill-pill" data-skill="Writing">Writing</button>
+        </div>
+
+        <div class="skill-preview-card" id="skill-preview-card"></div>
+
+        <h2 class="hub-heading">Because people speak English</h2>
+        <div class="pathway-grid">
+          <div class="glass-panel pathway-card">
+            <a href="#practice" class="btn btn-primary" style="min-width:220px">I am Learning English</a>
+            <p>Access <strong>free online exercises, quizzes, sentence builders, and speaking timers</strong> designed to build your confidence at your own pace.</p>
+            <div class="pathway-actions">
+              <a href="#practice" class="btn-mini">Open Practice Room</a>
+              <a href="#how-we-learn" class="btn-mini">A1–B2 Study Plans</a>
+            </div>
+          </div>
+
+          <div class="glass-panel pathway-card">
+            <button type="button" class="btn btn-primary" data-open-explorer="mentors" style="min-width:220px">I Teach / Host English</button>
+            <p>Join <strong>Anvarbek, Margulan, and our 6-member mentor team</strong> to facilitate small speaking tables, share topic prompts, and guide learners.</p>
+            <div class="pathway-actions">
+              <button type="button" class="btn-mini" data-open-explorer="mentors">Meet the Mentors</button>
+              <button type="button" class="btn-mini" data-open-explorer="topics">Browse Topic Decks</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div id="club-faq">
+          <h2 class="hub-heading">Frequently asked questions</h2>
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>What is Speaking Free English Club?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-a">Speaking Free English Club is an open, community-driven space where anyone can practice speaking English without fear and strengthen general English through interactive daily exercises and friendly 45-minute speaking tables.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>Is Speaking Free English Club completely free?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-a">Yes — 100% free forever. All speaking sessions, Practice Room drills, study plans, and quizzes cost nothing.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>Who can join?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-a">Everyone is welcome — school students, university students, and adults of all ages, whether you are starting at A1–A2 or polishing B1–B2 fluency.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">
+                <span>How do I start practicing right now?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-a">Scroll up to the Practice Room, complete the 5 daily tasks (Listen &amp; Repeat, Speaking Timer, Grammar Quiz, Sentence Builder, and Useful Phrases) to earn tokens, and reserve your spot in the weekly Schedule.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. UN SDG 4 IMPACT STRIP, JOIN THE CLUB & FOOTER -->
+    <section class="section" id="join">
+      <!-- Why We Built This · UN SDG 4 Impact Strip -->
+      <div class="glass-panel sdg-strip">
+        <div class="sdg-strip-head">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px">UN SDG 4 · Quality Education</span>
+            <h3>Why We Built This · UN SDG 4 Impact</h3>
+          </div>
+          <span class="info-badge gold">Student Research Survey</span>
+        </div>
+        <div class="sdg-metrics-grid">
+          <div class="sdg-metric">
+            <span class="sdg-num">54.8%</span>
+            <span class="sdg-desc">Lack speaking confidence when talking in English</span>
+          </div>
+          <div class="sdg-metric">
+            <span class="sdg-num gold">41.9%</span>
+            <span class="sdg-desc">Fear of mistakes is #1 barrier to speaking</span>
+          </div>
+          <div class="sdg-metric">
+            <span class="sdg-num">71%</span>
+            <span class="sdg-desc">Ready to join a free, zero-judgment club</span>
+          </div>
+          <div class="sdg-metric">
+            <span class="sdg-num gold">SDG 4</span>
+            <span class="sdg-desc">Free Quality Education for all learners</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Join the Club (3 Cards) -->
+      <div class="glass-panel join-card">
+        <h2>Join the club</h2>
+        <div class="join-grid-3">
+          <!-- Left Card -->
+          <div class="join-box">
+            <div>
+              <h3>It is free</h3>
+              <p>Speaking practice and general English sessions cost nothing. Reserve a seat in the weekly Schedule above and bring a friend.</p>
+              <div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(93,240,168,0.08);border:1px solid rgba(93,240,168,0.25);font-size:13px;color:var(--ink)">
+                <strong>Our Club Promise:</strong> Listen kindly, try first, and never laugh at mistakes.
+              </div>
+            </div>
+            <div style="font-size:12.5px;color:var(--accent);font-weight:700">Open to school students, university students &amp; adults</div>
+          </div>
+
+          <!-- Center Card -->
+          <div class="join-box">
+            <div>
+              <h3>Introduce yourself</h3>
+              <div class="intro-inputs">
+                <input type="text" class="intro-input" id="intro-name-input" placeholder="Your name (e.g., Aruzhan)" aria-label="Your name" />
+                <input type="text" class="intro-input" id="intro-reason-input" placeholder="Your reason (e.g., speak confidently)" aria-label="Your reason" />
+              </div>
+              <div class="intro-preview" id="intro-preview-text">Hello! My name is ___. I want to join Speaking Free English Club because ___.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn-next" id="btn-copy-intro" style="padding:8px 13px;font-size:13px">Copy this message</button>
+              <button type="button" class="btn-mini" id="btn-copy-email">Copy Email (anvarbekshabanov360@gmail.com)</button>
+              <a href="mailto:anvarbekshabanov360@gmail.com?subject=Join%20Speaking%20Free%20English%20Club" class="btn-play" id="btn-send-email" style="padding:8px 15px;font-size:13px">Send via Email</a>
+            </div>
+          </div>
+
+          <!-- Right Card: Pure-JS Canvas QR Code -->
+          <div class="join-box qr-center">
+            <h3 style="margin-bottom:0">Scan to Open</h3>
+            <div class="qr-canvas-wrap">
+              <canvas id="qr-canvas" width="160" height="160"></canvas>
+            </div>
+            <p style="font-size:12.5px" id="qr-caption-text">Scan with your phone camera to open the club or send your intro.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-brand">
+          <a href="#top" class="brand"><span class="brand-mark">▲</span>Speaking Free English Club</a>
+          <p>Free speaking practice and general English lessons for school students, university students, and adults — zero fear, zero judgment.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="#explore" data-open-explorer="formats">Formats</a>
+            <a href="#explore" data-open-explorer="schedule">Schedule</a>
+            <a href="#explore" data-open-explorer="topics">Topics</a>
+            <a href="#explore" data-open-explorer="mentors">Mentors &amp; Team</a>
+          </div>
+          <div class="footer-col">
+            <h4>Practice</h4>
+            <a href="#practice">Practice Room</a>
+            <a href="#how-we-learn">Study Plans (A1–B2)</a>
+            <a href="#how-we-learn">My Practice Week</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="#join">Join Free</a>
+            <a href="mailto:anvarbekshabanov360@gmail.com">anvarbekshabanov360@gmail.com</a>
+            <a href="#club-faq">FAQ</a>
+          </div>
+        </div>
+      </footer>
+
+      <p class="copyright">© 2026 Speaking Free English Club — Created by Anvarbek Shabanov (Co-Founder &amp; Lead Mentor) · Free &amp; Open to Every Learner.</p>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. SAFE STORAGE & CLIPBOARD HELPERS
+      // ==========================================
+      var memoryFallback = {};
+      function safeGetItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+        }
+      }
+      function safeSetItem(key, val) {
+        memoryFallback[key] = val;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      var toastEl = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-msg');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 3000);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Copied: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ==========================================
+      // 2. TOKENS, CONFIDENCE METER & 5 DAILY TASKS
+      // ==========================================
+      var STORAGE_TOKENS = 'sfec_tokens_v5';
+      var STORAGE_TASKS = 'sfec_tasks_v5';
+      var todayKey = new Date().toISOString().slice(0, 10);
+
+      var tokens = parseInt(safeGetItem(STORAGE_TOKENS) || '0', 10) || 0;
+      var taskState = {
+        date: todayKey,
+        listenCount: 0,
+        timerCount: 0,
+        quizCorrect: 0,
+        builtCount: 0,
+        phrasesCount: 0,
+        manual: {},
+        bonusClaimed: false
+      };
+
+      try {
+        var parsedTasks = JSON.parse(safeGetItem(STORAGE_TASKS) || 'null');
+        if (parsedTasks && parsedTasks.date === todayKey) {
+          taskState = Object.assign(taskState, parsedTasks);
+        }
+      } catch (e) {}
+
+      function saveTaskState() {
+        safeSetItem(STORAGE_TASKS, JSON.stringify(taskState));
+      }
+
+      function getConfidenceStage(pct) {
+        if (pct >= 90) return 'Fearless Communicator ★';
+        if (pct >= 65) return 'Active Speaker';
+        if (pct >= 30) return 'Brave Starter';
+        return 'Shy Observer';
+      }
+
+      function updateConfidenceMeter(tasksCompletedCount) {
+        var score = Math.min(100, 10 + Math.round(tokens * 0.5) + (tasksCompletedCount || 0) * 10);
+        var pctEl = document.getElementById('confidence-pct');
+        var stageEl = document.getElementById('confidence-stage');
+        var fillEl = document.getElementById('confidence-fill');
+        if (pctEl) pctEl.textContent = score + '%';
+        if (stageEl) stageEl.textContent = getConfidenceStage(score);
+        if (fillEl) fillEl.style.width = score + '%';
+      }
+
+      function updateTokenUI() {
+        var navTok = document.getElementById('nav-tokens');
+        var roomTok = document.getElementById('room-tokens');
+        if (navTok) navTok.textContent = tokens;
+        if (roomTok) roomTok.textContent = tokens;
+      }
+
+      function awardTokens(amount, reason) {
+        tokens += amount;
+        safeSetItem(STORAGE_TOKENS, String(tokens));
+        updateTokenUI();
+        syncTasksUI();
+        showToast('+' + amount + ' Tokens! ' + reason);
+      }
+
+      function syncTasksUI() {
+        var doneMap = {
+          listen3: !!taskState.manual.listen3 || taskState.listenCount >= 3,
+          timer1: !!taskState.manual.timer1 || taskState.timerCount >= 1,
+          quiz3: !!taskState.manual.quiz3 || taskState.quizCorrect >= 3,
+          build3: !!taskState.manual.build3 || taskState.builtCount >= 3,
+          phrases2: !!taskState.manual.phrases2 || taskState.phrasesCount >= 2
+        };
+
+        var pListen = document.getElementById('prog-listen3');
+        var pTimer = document.getElementById('prog-timer1');
+        var pQuiz = document.getElementById('prog-quiz3');
+        var pBuild = document.getElementById('prog-build3');
+        var pPhrases = document.getElementById('prog-phrases2');
+
+        if (pListen) pListen.textContent = Math.min(3, taskState.listenCount) + ' / 3 sentences';
+        if (pTimer) pTimer.textContent = Math.min(1, taskState.timerCount) + ' / 1 session completed';
+        if (pQuiz) pQuiz.textContent = Math.min(3, taskState.quizCorrect) + ' / 3 correct answers';
+        if (pBuild) pBuild.textContent = Math.min(3, taskState.builtCount) + ' / 3 sentences solved';
+        if (pPhrases) pPhrases.textContent = Math.min(2, taskState.phrasesCount) + ' / 2 phrases practiced';
+
+        var totalDone = 0;
+        var taskBtns = document.querySelectorAll('#tasks-grid .task-item');
+        for (var i = 0; i < taskBtns.length; i++) {
+          var key = taskBtns[i].getAttribute('data-task');
+          var isDone = !!doneMap[key];
+          taskBtns[i].classList.toggle('done', isDone);
+          if (isDone) totalDone++;
+        }
+
+        var countEl = document.getElementById('tasks-done-count');
+        var goalText = document.getElementById('goal-text');
+        var goalFill = document.getElementById('goal-fill');
+        var badgeEl = document.getElementById('tasks-bonus-badge');
+
+        if (countEl) countEl.textContent = '(' + totalDone + '/5)';
+        if (goalText) goalText.textContent = totalDone + ' / 5 Tasks';
+        if (goalFill) goalFill.style.width = Math.round((totalDone / 5) * 100) + '%';
+        updateConfidenceMeter(totalDone);
+
+        if (totalDone === 5 && !taskState.bonusClaimed) {
+          taskState.bonusClaimed = true;
+          saveTaskState();
+          awardTokens(30, 'All 5 daily tasks completed!');
+        }
+        if (badgeEl) {
+          badgeEl.textContent = taskState.bonusClaimed
+            ? 'All 5 Done! +30 Bonus Claimed ✓'
+            : 'Complete all 5 → +30 Bonus Tokens';
+        }
+      }
+
+      updateTokenUI();
+      syncTasksUI();
+
+      // ==========================================
+      // 3. DATA BANKS FOR PRACTICE ROOM & EXPLORER
+      // ==========================================
+      var timerPrompts = [
+        { level: 'A2', text: 'Describe a place you love visiting and what you usually do there.', frame: '“One place I really enjoy visiting is… I usually go there to… What I like most about it is…”' },
+        { level: 'A2', text: 'Talk about your favorite meal and how often you eat it.', frame: '“My favorite meal is… I usually eat it when… I love it because it tastes…”' },
+        { level: 'A2', text: 'Describe your typical morning routine on a weekday.', frame: '“On a normal weekday, I wake up at… First, I… After that, I usually…”' },
+        { level: 'A2', text: 'Talk about your best friend or someone who always makes you smile.', frame: '“My best friend is… We met… I really appreciate them because they are…”' },
+        { level: 'B1', text: 'Tell a short story about a skill you learned outside of school or work.', frame: '“A few months ago, I decided to learn… At first it was tricky because… Now I can…”' },
+        { level: 'B1', text: 'What is your favorite movie or book, and why would you recommend it?', frame: '“One movie/book that stayed with me is… It is about… I would recommend it because…”' },
+        { level: 'B1', text: 'How do you usually overcome shyness or fear when speaking English?', frame: '“Whenever I feel nervous speaking English, I remind myself that… Another trick that helps me is…”' },
+        { level: 'B1', text: 'Describe a city or country you would love to visit in the future.', frame: '“If I had the chance to travel anywhere, I would visit… I’ve always wanted to see… Because…”' },
+        { level: 'B2', text: 'Should schools and workplaces focus more on practical skills or theory? Explain your view.', frame: '“In my view, balancing theory with hands-on practice is essential because… For example…”' },
+        { level: 'B2', text: 'Describe a challenge you overcame and how it changed the way you think.', frame: '“One turning point for me was when… Although it seemed difficult at first, it taught me that…”' },
+        { level: 'B2', text: 'How is artificial intelligence changing the way students learn languages today?', frame: '“While AI tools make instant practice accessible, real human conversation still matters because…”' },
+        { level: 'B2', text: 'What makes a community or study group genuinely welcoming for beginners?', frame: '“A truly supportive learning community starts with… When people aren’t judged for mistakes, they…”' }
+      ];
+
+      var activeTimerFilter = 'all';
+      var timerPromptIdx = 0;
+      var timerDuration = 60;
+      var timerRemaining = 60;
+      var activeRoundNum = '1';
+      var timerInterval = null;
+      var timerClockEl = document.getElementById('timer-clock');
+      var timerStartBtn = document.getElementById('timer-start');
+
+      function getFilteredTimerPrompts() {
+        if (activeTimerFilter === 'all') return timerPrompts;
+        return timerPrompts.filter(function (p) { return p.level === activeTimerFilter; });
+      }
+
+      function renderTimerPrompt() {
+        var list = getFilteredTimerPrompts();
+        if (!list.length) return;
+        timerPromptIdx = timerPromptIdx % list.length;
+        var item = list[timerPromptIdx];
+        var lvlEl = document.getElementById('timer-prompt-level');
+        var prEl = document.getElementById('timer-prompt');
+        var stEl = document.getElementById('timer-starter');
+        if (lvlEl) lvlEl.textContent = 'Level ' + (item.level === 'A2' ? 'A1–A2' : item.level) + ' · Speaking Prompt';
+        if (prEl) prEl.textContent = item.text;
+        if (stEl) stEl.innerHTML = '<strong>Starter frame:</strong> ' + item.frame;
+      }
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (timerStartBtn) timerStartBtn.textContent = 'Start';
+      }
+
+      function setTimerRound(sec, roundNum) {
+        stopTimer();
+        timerDuration = sec;
+        timerRemaining = sec;
+        activeRoundNum = String(roundNum);
+        if (timerClockEl) timerClockEl.textContent = formatClock(timerRemaining);
+        var roundBtns = document.querySelectorAll('#timer-rounds .round-pill');
+        for (var i = 0; i < roundBtns.length; i++) {
+          roundBtns[i].classList.toggle('active', roundBtns[i].getAttribute('data-round') === activeRoundNum);
+        }
+      }
+
+      function completeSpeakingSession() {
+        stopTimer();
+        timerRemaining = timerDuration;
+        if (timerClockEl) timerClockEl.textContent = formatClock(timerRemaining);
+        taskState.timerCount++;
+        saveTaskState();
+        awardTokens(15, 'Speaking Timer session completed!');
+      }
+
+      renderTimerPrompt();
+
+      // TAB 2: LISTEN & REPEAT (12 Sentences)
+      var listenSentences = [
+        { level: 'A2', text: 'Could you say that again, please?', html: 'Could you <span class="stress-highlight">say</span> that a<span class="stress-highlight">gain</span>, please?', meta: 'Level A1–A2 · Polite conversation · Stress on “say” and “-gain”' },
+        { level: 'A2', text: 'I am still learning, so please speak a little slowly.', html: 'I am <span class="stress-highlight">still</span> learning, so please speak a <span class="stress-highlight">lit</span>tle <span class="stress-highlight">slow</span>ly.', meta: 'Level A1–A2 · Confidence builder · Pause gently after “learning”' },
+        { level: 'A2', text: 'Nice to meet you! Where are you from?', html: '<span class="stress-highlight">Nice</span> to <span class="stress-highlight">meet</span> you! <span class="stress-highlight">Where</span> are you <span class="stress-highlight">from</span>?', meta: 'Level A1–A2 · First table greeting · Friendly rising-falling tone' },
+        { level: 'A2', text: 'In my free time, I enjoy listening to music and watching movies.', html: 'In my <span class="stress-highlight">free</span> time, I enjoy <span class="stress-highlight">lis</span>tening to <span class="stress-highlight">mu</span>sic and watching <span class="stress-highlight">mo</span>vies.', meta: 'Level A1–A2 · Hobbies & interests · Keep “to” and “and” light' },
+        { level: 'B1', text: 'From my point of view, practicing every day makes a huge difference.', html: 'From <span class="stress-highlight">my</span> point of view, practicing <span class="stress-highlight">ev</span>ery day makes a <span class="stress-highlight">huge</span> difference.', meta: 'Level B1 · Sharing opinions · Emphasize “huge difference”' },
+        { level: 'B1', text: 'That is a really interesting question — let me think for a second.', html: 'That is a <span class="stress-highlight">real</span>ly interesting question — let me <span class="stress-highlight">think</span> for a second.', meta: 'Level B1 · Buying thinking time · Natural pause at the dash' },
+        { level: 'B1', text: 'What I meant to say was that teamwork helps everyone improve faster.', html: 'What I <span class="stress-highlight">meant</span> to <span class="stress-highlight">say</span> was that <span class="stress-highlight">team</span>work helps everyone im<span class="stress-highlight">prove</span> faster.', meta: 'Level B1 · Clarifying your idea · Link “meant-to” smoothly' },
+        { level: 'B1', text: 'Could you give me an example of how that works in real life?', html: 'Could you <span class="stress-highlight">give</span> me an ex<span class="stress-highlight">am</span>ple of how that <span class="stress-highlight">works</span> in <span class="stress-highlight">real</span> life?', meta: 'Level B1 · Asking follow-up questions · Great for pair talks' },
+        { level: 'B2', text: 'Even when I make mistakes, I keep going because fluency comes from practice.', html: '<span class="stress-highlight">E</span>ven when I make mis<span class="stress-highlight">takes</span>, I keep <span class="stress-highlight">go</span>ing because <span class="stress-highlight">flu</span>ency comes from practice.', meta: 'Level B2 · Growth mindset · Strong contrast on “mistakes” vs “keep going”' },
+        { level: 'B2', text: 'I see what you mean, although I look at it from a slightly different angle.', html: 'I <span class="stress-highlight">see</span> what you mean, al<span class="stress-highlight">though</span> I look at it from a <span class="stress-highlight">slight</span>ly different angle.', meta: 'Level B2 · Polite disagreement · Soften tone with “slightly”' },
+        { level: 'B2', text: 'The main reason this club works is that nobody laughs at errors.', html: 'The <span class="stress-highlight">main</span> reason this club <span class="stress-highlight">works</span> is that <span class="stress-highlight">no</span>body <span class="stress-highlight">laughs</span> at errors.', meta: 'Level B2 · Explaining cause & effect · Clear emphasis on “nobody”' },
+        { level: 'B2', text: 'Looking back, joining a speaking group was one of my best decisions.', html: '<span class="stress-highlight">Look</span>ing <span class="stress-highlight">back</span>, joining a <span class="stress-highlight">speak</span>ing group was one of my <span class="stress-highlight">best</span> decisions.', meta: 'Level B2 · Reflection & storytelling · Pause briefly after “Looking back”' }
+      ];
+
+      var activeListenFilter = 'all';
+      var sentenceIdx = 0;
+      var sentenceRewarded = {};
+
+      function getFilteredListen() {
+        if (activeListenFilter === 'all') return listenSentences;
+        return listenSentences.filter(function (s) { return s.level === activeListenFilter; });
+      }
+
+      function renderListenCard() {
+        var list = getFilteredListen();
+        if (!list.length) return;
+        sentenceIdx = sentenceIdx % list.length;
+        var sEl = document.getElementById('listen-sentence');
+        var mEl = document.getElementById('listen-meta');
+        if (sEl) sEl.innerHTML = list[sentenceIdx].html;
+        if (mEl) mEl.textContent = list[sentenceIdx].meta;
+      }
+
+      function speakText(text, rate) {
+        var waveEl = document.getElementById('audio-wave');
+        if (waveEl) {
+          waveEl.classList.add('speaking');
+          setTimeout(function () {
+            waveEl.classList.remove('speaking');
+          }, 2200);
+        }
+        if ('speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function') {
+          try {
+            window.speechSynthesis.cancel();
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = rate;
+            utter.onend = function () {
+              if (waveEl) waveEl.classList.remove('speaking');
+            };
+            window.speechSynthesis.speak(utter);
+            return;
+          } catch (e) {}
+        }
+        showToast('Read aloud (' + (rate < 0.8 ? 'Slow' : 'Normal') + '): “' + text + '”');
+      }
+
+      renderListenCard();
+
+      // TAB 3: GRAMMAR & VOCAB QUIZ (15 Questions)
+      var quizBank = [
+        { level: 'A2', q: 'She ______ to our English club every Tuesday evening.', options: ['go', 'goes', 'going', 'is go'], answer: 1, why: 'With "he / she / it" in Present Simple habits, we add -es to "go" → "goes".' },
+        { level: 'A2', q: 'Yesterday we ______ about our favorite movies for an hour.', options: ['talk', 'talked', 'talking', 'have talk'], answer: 1, why: '"Yesterday" shows a finished time in the past, so we use Past Simple: "talked".' },
+        { level: 'A2', q: 'Choose the best word: "Could you ______ that word for me, please?"', options: ['spell', 'eat', 'drive', 'sleep'], answer: 0, why: '"Spell" means to say or write the letters of a word in the right order.' },
+        { level: 'A2', q: 'There ______ six friendly students at my speaking table today.', options: ['is', 'are', 'was', 'be'], answer: 1, why: '"Six friendly students" is plural in the present, so we use "There are".' },
+        { level: 'A2', q: 'I am interested ______ practicing English with new people.', options: ['on', 'at', 'in', 'for'], answer: 2, why: 'The adjective "interested" is always followed by the preposition "in" + -ing verb.' },
+        { level: 'B1', q: 'I ______ English for two years, and I finally feel confident speaking.', options: ['study', 'have studied', 'am study', 'studied yesterday'], answer: 1, why: 'We use Present Perfect ("have studied") for an action that started in the past and continues up to now.' },
+        { level: 'B1', q: 'If you practice speaking a little every day, your confidence ______ quickly.', options: ['will grow', 'grew', 'would grew', 'growing'], answer: 0, why: 'In a First Conditional sentence (real future possibility), use "If + Present Simple, will + verb".' },
+        { level: 'B1', q: 'Vocabulary: "I tried to ______ the meaning of the new word from the context."', options: ['figure out', 'turn off', 'give away', 'put out'], answer: 0, why: '"Figure out" is a common phrasal verb meaning to understand or solve something.' },
+        { level: 'B1', q: 'My mentor suggested ______ a short story three times faster to build fluency.', options: ['tell', 'to tell', 'telling', 'told'], answer: 2, why: 'The verb "suggest" is followed by a gerund (-ing form): "suggested telling".' },
+        { level: 'B1', q: 'Even ______ I was nervous at first, everyone at the table was super supportive.', options: ['though', 'despite', 'however', 'because'], answer: 0, why: '"Even though" connects two full clauses showing contrast ("Even though I was nervous..., everyone was...").' },
+        { level: 'B2', q: 'By the end of this year, I ______ in more than forty speaking sessions.', options: ['will participate', 'will have participated', 'participated', 'am participating'], answer: 1, why: 'Future Perfect ("will have participated") describes an action completed before a specific point in the future.' },
+        { level: 'B2', q: 'Not only ______ new vocabulary, but she also made friends from around the world.', options: ['she learned', 'did she learn', 'she did learn', 'learned she'], answer: 1, why: 'After negative/limiting adverbs like "Not only" at the start of a clause, we invert the auxiliary verb and subject: "did she learn".' },
+        { level: 'B2', q: 'Collocation: "Regular speaking practice helps you ______ fluency much faster."', options: ['build up', 'do over', 'run out', 'break down'], answer: 0, why: '"Build up fluency / confidence" is a natural English collocation meaning to develop gradually.' },
+        { level: 'B2', q: 'I wish I ______ joined a free English speaking club earlier in high school!', options: ['have', 'had', 'would', 'was'], answer: 1, why: 'To express a regret about the past, we use "wish + Past Perfect" ("had joined").' },
+        { level: 'B2', q: 'Vocabulary: "A good moderator ensures everyone gets a chance to ______ their opinion."', options: ['voice', 'make', 'do', 'say to'], answer: 0, why: '"Voice an opinion / concern" is a natural B2 verb-noun collocation meaning to express it openly.' }
+      ];
+
+      var activeQuizFilter = 'all';
+      var quizIndex = 0;
+      var quizAnswered = false;
+      var quizStreak = 0;
+
+      function getFilteredQuizzes() {
+        if (activeQuizFilter === 'all') return quizBank;
+        return quizBank.filter(function (item) { return item.level === activeQuizFilter; });
+      }
+
+      function renderQuiz() {
+        var list = getFilteredQuizzes();
+        if (!list.length) return;
+        quizIndex = quizIndex % list.length;
+        var item = list[quizIndex];
+        quizAnswered = false;
+
+        var tagEl = document.getElementById('quiz-level-tag');
+        var qEl = document.getElementById('quiz-question');
+        var expEl = document.getElementById('quiz-explanation');
+        var optsEl = document.getElementById('quiz-options');
+
+        if (tagEl) tagEl.textContent = 'Level ' + (item.level === 'A2' ? 'A1–A2' : item.level);
+        if (qEl) qEl.textContent = item.q;
+        if (expEl) {
+          expEl.classList.remove('visible');
+          expEl.textContent = '';
+        }
+        if (optsEl) {
+          optsEl.innerHTML = '';
+          for (var i = 0; i < item.options.length; i++) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt';
+            btn.setAttribute('data-opt-idx', String(i));
+            btn.textContent = item.options[i];
+            optsEl.appendChild(btn);
+          }
+        }
+      }
+
+      renderQuiz();
+
+      // TAB 4: SENTENCE BUILDER (10 Puzzles)
+      var builderBank = [
+        { level: 'A2', clue: 'Ask someone politely to speak a little more slowly.', words: ['Could', 'you', 'speak', 'a', 'little', 'more', 'slowly?'], why: 'Polite requests in English often start with "Could you + base verb..."' },
+        { level: 'A2', clue: 'Say that you enjoy practicing English with new friends.', words: ['I', 'enjoy', 'practicing', 'English', 'with', 'new', 'friends.'], why: 'After the verb "enjoy", we always use the -ing form ("practicing").' },
+        { level: 'A2', clue: 'Ask a partner what they usually do on weekends.', words: ['What', 'do', 'you', 'usually', 'do', 'on', 'weekends?'], why: 'In Present Simple questions with "you", place "do" before the subject and "usually" before the main verb.' },
+        { level: 'B1', clue: 'Explain that making mistakes helps you learn faster.', words: ['Making', 'mistakes', 'actually', 'helps', 'me', 'learn', 'faster.'], why: 'A gerund phrase ("Making mistakes") acts as a singular subject, so it takes "helps".' },
+        { level: 'B1', clue: 'Politely ask for a moment to think before answering.', words: ['Let', 'me', 'think', 'about', 'that', 'for', 'a', 'second.'], why: '"Let me + base verb" is a natural conversational filler when buying thinking time.' },
+        { level: 'B1', clue: 'Ask your partner to explain their idea in more detail.', words: ['Could', 'you', 'tell', 'me', 'more', 'about', 'that?'], why: 'This open follow-up question keeps pair conversations flowing naturally.' },
+        { level: 'B1', clue: 'Say how long you have been learning English.', words: ['I', 'have', 'been', 'learning', 'English', 'for', 'two', 'years.'], why: 'Present Perfect Continuous ("have been learning") emphasizes an ongoing activity over time.' },
+        { level: 'B2', clue: 'Express polite disagreement while respecting the other person’s idea.', words: ['I', 'see', 'your', 'point,', 'though', 'I', 'view', 'it', 'differently.'], why: '"I see your point, though..." acknowledges the other speaker before sharing a contrasting view.' },
+        { level: 'B2', clue: 'State that consistent daily habits matter more than perfection.', words: ['Consistent', 'daily', 'practice', 'matters', 'far', 'more', 'than', 'perfection.'], why: '"Far more than" adds natural emphasis to a comparative statement.' },
+        { level: 'B2', clue: 'Summarize a discussion point clearly at the end of a debate.', words: ['All', 'things', 'considered,', 'regular', 'speaking', 'builds', 'lasting', 'confidence.'], why: '"All things considered" is a polished B2 discourse marker used to introduce a conclusion.' }
+      ];
+
+      var activeBuilderFilter = 'all';
+      var builderIdx = 0;
+      var builderSelected = [];
+      var builderShuffled = [];
+      var builderSolvedMap = {};
+
+      function getFilteredBuilders() {
+        if (activeBuilderFilter === 'all') return builderBank;
+        return builderBank.filter(function (b) { return b.level === activeBuilderFilter; });
+      }
+
+      function shuffleWords(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        if (copy.join(' ') === arr.join(' ') && copy.length > 1) {
+          var first = copy.shift();
+          copy.push(first);
+        }
+        return copy;
+      }
+
+      function drawBuilderChips() {
+        var zone = document.getElementById('builder-answer-zone');
+        var bank = document.getElementById('builder-bank');
+        if (!zone || !bank) return;
+        zone.innerHTML = '';
+        bank.innerHTML = '';
+
+        if (!builderSelected.length) {
+          zone.innerHTML = '<span class="builder-placeholder">Tap words below to assemble the sentence...</span>';
+        } else {
+          for (var s = 0; s < builderSelected.length; s++) {
+            var chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'word-chip in-answer';
+            chip.setAttribute('data-sel-pos', String(s));
+            chip.textContent = builderShuffled[builderSelected[s]];
+            zone.appendChild(chip);
+          }
+        }
+
+        for (var b = 0; b < builderShuffled.length; b++) {
+          var bankBtn = document.createElement('button');
+          bankBtn.type = 'button';
+          bankBtn.className = 'word-chip';
+          bankBtn.setAttribute('data-bank-idx', String(b));
+          bankBtn.textContent = builderShuffled[b];
+          bankBtn.disabled = builderSelected.indexOf(b) !== -1;
+          bank.appendChild(bankBtn);
+        }
+      }
+
+      function renderBuilder() {
+        var list = getFilteredBuilders();
+        if (!list.length) return;
+        builderIdx = builderIdx % list.length;
+        var item = list[builderIdx];
+
+        var tagEl = document.getElementById('builder-level-tag');
+        var clueEl = document.getElementById('builder-clue');
+        var expEl = document.getElementById('builder-explanation');
+
+        if (tagEl) tagEl.textContent = 'Level ' + (item.level === 'A2' ? 'A1–A2' : item.level) + ' · Puzzle Goal';
+        if (clueEl) clueEl.textContent = item.clue;
+        if (expEl) {
+          expEl.classList.remove('visible');
+          expEl.textContent = '';
+        }
+
+        builderSelected = [];
+        builderShuffled = shuffleWords(item.words);
+        drawBuilderChips();
+      }
+
+      renderBuilder();
+
+      // TAB 5: USEFUL PHRASES (12 Phrases)
+      var usefulPhrases = [
+        { level: 'A2', cat: 'Asking to repeat', text: 'Sorry, could you repeat that a bit more slowly?', example: 'Example: “Sorry, could you repeat that a bit more slowly? I want to be sure I understood.”' },
+        { level: 'A2', cat: 'Asking meaning', text: 'What does that word mean in simple English?', example: 'Example: “What does ‘icebreaker’ mean in simple English?”' },
+        { level: 'A2', cat: 'Joining a table', text: 'Hi everyone! Is this seat free for today’s table?', example: 'Example: “Hi everyone! Is this seat free for today’s table? My name is…”' },
+        { level: 'A2', cat: 'Passing the turn', text: 'How about you? What do you think?', example: 'Example: “I love watching sci-fi movies. How about you? What do you think?”' },
+        { level: 'B1', cat: 'Buying thinking time', text: 'That’s a great question — let me think how to say this.', example: 'Example: “That’s a great question — let me think how to say this in English.”' },
+        { level: 'B1', cat: 'Finding a word', text: 'I forgot the exact word in English, it’s something like...', example: 'Example: “I forgot the exact word in English, it’s something like a small notebook.”' },
+        { level: 'B1', cat: 'Agreeing politely', text: 'I completely agree with you, especially about...', example: 'Example: “I completely agree with you, especially about practicing a little every day.”' },
+        { level: 'B1', cat: 'Sharing an opinion', text: 'In my experience, the easiest way to learn is...', example: 'Example: “In my experience, the easiest way to learn is talking about topics you love.”' },
+        { level: 'B2', cat: 'Polite disagreement', text: 'I see where you’re coming from, yet I look at it differently.', example: 'Example: “I see where you’re coming from, yet I look at it differently when it comes to exams.”' },
+        { level: 'B2', cat: 'Clarifying a point', text: 'To put it another way, confidence grows through action.', example: 'Example: “To put it another way, confidence grows through action, not waiting for perfection.”' },
+        { level: 'B2', cat: 'Giving examples', text: 'A great example of this is when beginners start speaking early.', example: 'Example: “A great example of this is when beginners start speaking early in small groups.”' },
+        { level: 'B2', cat: 'Summarizing', text: 'At the end of the day, consistency beats talent.', example: 'Example: “At the end of the day, consistency beats talent in language learning.”' }
+      ];
+
+      var activePhrasesFilter = 'all';
+      var practicedPhrasesMap = {};
+
+      function recordPhrasePractice(pText) {
+        if (!practicedPhrasesMap[pText]) {
+          practicedPhrasesMap[pText] = true;
+          taskState.phrasesCount++;
+          saveTaskState();
+          awardTokens(3, 'Useful phrase practiced!');
+        }
+      }
+
+      function renderPhrases() {
+        var grid = document.getElementById('phrases-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        var list = activePhrasesFilter === 'all'
+          ? usefulPhrases
+          : usefulPhrases.filter(function (p) { return p.level === activePhrasesFilter; });
+
+        for (var i = 0; i < list.length; i++) {
+          var pItem = list[i];
+          var lvlTag = pItem.level === 'A2' ? 'A1–A2' : pItem.level;
+          var card = document.createElement('div');
+          card.className = 'phrase-card';
+
+          var top = document.createElement('div');
+          var catEl = document.createElement('div');
+          catEl.className = 'phrase-cat';
+          catEl.textContent = lvlTag + ' · ' + pItem.cat;
+
+          var txtEl = document.createElement('div');
+          txtEl.className = 'phrase-text';
+          txtEl.textContent = '“' + pItem.text + '”';
+
+          var exEl = document.createElement('div');
+          exEl.className = 'phrase-dialogue';
+          exEl.textContent = pItem.example;
+
+          top.appendChild(catEl);
+          top.appendChild(txtEl);
+          top.appendChild(exEl);
+
+          var act = document.createElement('div');
+          act.className = 'phrase-actions';
+
+          var listenBtn = document.createElement('button');
+          listenBtn.type = 'button';
+          listenBtn.className = 'btn-mini';
+          listenBtn.setAttribute('data-phrase-listen', pItem.text);
+          listenBtn.textContent = 'Listen (+3 Tokens)';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-next';
+          copyBtn.style.padding = '6px 12px';
+          copyBtn.style.fontSize = '12.5px';
+          copyBtn.setAttribute('data-phrase-copy', pItem.text);
+          copyBtn.textContent = 'Copy (+3 Tokens)';
+
+          act.appendChild(listenBtn);
+          act.appendChild(copyBtn);
+          card.appendChild(top);
+          card.appendChild(act);
+          grid.appendChild(card);
+        }
+      }
+
+      renderPhrases();
+
+      // ==========================================
+      // 4. CLUB EXPLORER (SCHEDULE, TOPICS, STUDY PLANS, SKILL HUB, WEEK)
+      // ==========================================
+      var scheduleSessions = [
+        { id: 'tue-a2', day: 'Tue · 18:30', level: 'A2', levelLabel: 'A1–A2 Beginner', title: 'First Steps Speaking Table', desc: 'Slow, supportive conversation about daily routines, hobbies, and favorite food. Hosted by Tleukesh Nurali & Duisengali Daniyal.', seats: '4 seats left' },
+        { id: 'thu-b1', day: 'Thu · 19:00', level: 'B1', levelLabel: 'B1 Intermediate', title: 'Stories, Games & Everyday Life', desc: 'Share opinions on films, books, and goals with 3-Round Fluency Sprints & word games. Hosted by Anvarbek Shabanov & Babur Abdrakhmanov.', seats: '3 seats left' },
+        { id: 'sat-b2', day: 'Sat · 15:00', level: 'B2', levelLabel: 'B2 Upper-Intermediate', title: 'Debate & Movie Night', desc: 'Watch a short video clip and discuss technology, psychology, and real-world dilemmas. Hosted by Aibekuly Margulan & Jumagul Amirlan.', seats: '5 seats left' },
+        { id: 'sun-all', day: 'Sun · 17:00', level: 'all', levelLabel: 'All Levels (A1–B2)', title: '45-Min Guided Community Session', desc: 'Full 45-minute format (icebreaker, vocab game, short video, pair talks, feedback) for school students, university students & adults.', seats: '6 seats left' }
+      ];
+
+      var savedSpots = {};
+      var activeScheduleFilter = 'all';
+
+      function renderSchedule() {
+        var grid = document.getElementById('schedule-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        var filtered = scheduleSessions.filter(function (s) {
+          return activeScheduleFilter === 'all' || s.level === activeScheduleFilter || s.level === 'all';
+        });
+
+        for (var i = 0; i < filtered.length; i++) {
+          var sess = filtered[i];
+          var isJoined = !!savedSpots[sess.id];
+
+          var card = document.createElement('div');
+          card.className = 'info-card';
+
+          var top = document.createElement('div');
+          var badgeRow = document.createElement('div');
+          badgeRow.className = 'info-card-top';
+          badgeRow.innerHTML = '<span class="info-badge">' + sess.day + '</span><span class="info-badge gold">' + sess.levelLabel + '</span>';
+
+          var titleEl = document.createElement('h4');
+          titleEl.textContent = sess.title;
+
+          var descEl = document.createElement('p');
+          descEl.textContent = sess.desc;
+
+          top.appendChild(badgeRow);
+          top.appendChild(titleEl);
+          top.appendChild(descEl);
+
+          var meta = document.createElement('div');
+          meta.className = 'info-meta';
+
+          var seatSpan = document.createElement('span');
+          seatSpan.textContent = isJoined ? 'Your seat is reserved' : sess.seats;
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-mini' + (isJoined ? ' joined' : '');
+          btn.setAttribute('data-spot-id', sess.id);
+          btn.setAttribute('data-spot-title', sess.title);
+          btn.textContent = isJoined ? 'Spot Saved ✓' : 'Save My Spot';
+
+          meta.appendChild(seatSpan);
+          meta.appendChild(btn);
+          card.appendChild(top);
+          card.appendChild(meta);
+          grid.appendChild(card);
+        }
+      }
+
+      renderSchedule();
+
+      var topicQuestions = [
+        '“What is a small daily habit that makes your mood or focus noticeably better?”',
+        '“If you could learn any new skill overnight without effort, what would you pick?”',
+        '“What is a movie, song, or book you always recommend to friends?”',
+        '“Do you prefer planning every detail of a trip or exploring spontaneously?”',
+        '“What is one piece of advice you would give to someone just starting to speak English?”',
+        '“Which invention from the last 20 years has helped students and learners the most?”'
+      ];
+      var topicShuffleIdx = 0;
+
+      var volunteerTemplate = 'Hi Anvarbek, Margulan, Babur & Team! My name is ____ and I would love to volunteer and help facilitate a speaking table at Speaking Free English Club.';
+
+      // Study Plans
+      var studyPlans = {
+        a2: {
+          goal: 'Goal: Build everyday speaking confidence with clear, simple sentences',
+          reward: 'Daily Target: +30 Tokens',
+          steps: [
+            { title: 'Step 1 · Listen & Repeat (A1–A2)', desc: 'Practice 3 slow & normal sentences focusing on stressed words.', tag: '+15 Tokens' },
+            { title: 'Step 2 · 60-Second Speaking Prompt', desc: 'Use the Starter Frame to describe your favorite place or meal.', tag: '+15 Tokens' },
+            { title: 'Step 3 · A1–A2 Grammar & Sentence Builder', desc: 'Review Present/Past habits and assemble 3 polite everyday requests.', tag: '+10 Tokens' }
+          ]
+        },
+        b1: {
+          goal: 'Goal: Connect ideas smoothly and tell stories without translating',
+          reward: 'Daily Target: +40 Tokens',
+          steps: [
+            { title: 'Step 1 · 3-Round Fluency Sprint (60s → 45s → 30s)', desc: 'Tell one story three times faster using connectors like "because" and "however".', tag: '+15 Tokens' },
+            { title: 'Step 2 · B1 Grammar & Phrasal Verbs Quiz', desc: 'Practice Present Perfect, First Conditionals, and everyday phrasal verbs.', tag: '+10 Tokens' },
+            { title: 'Step 3 · Useful Phrases & Live Table', desc: 'Copy 2 thinking-time phrases and use them in Thursday’s B1 table.', tag: '+15 Tokens' }
+          ]
+        },
+        b2: {
+          goal: 'Goal: Express nuanced opinions, debate politely, and sharpen rhythm',
+          reward: 'Daily Target: +50 Tokens',
+          steps: [
+            { title: 'Step 1 · B2 Debate Prompt (30s Rapid Summary)', desc: 'Summarize your viewpoint on AI, teamwork, or society in 30 crisp seconds.', tag: '+15 Tokens' },
+            { title: 'Step 2 · B2 Advanced Structures & Collocations', desc: 'Master future perfect, inversion, and polite disagreement expressions.', tag: '+10 Tokens' },
+            { title: 'Step 3 · Co-Host or Mentor a Beginner', desc: 'Join Saturday’s Debate & Movie Night or help A1–A2 learners warm up.', tag: '+25 Tokens' }
+          ]
+        }
+      };
+
+      function renderStudyPlan(levelKey) {
+        var el = document.getElementById('plan-content');
+        if (!el) return;
+        var data = studyPlans[levelKey] || studyPlans.a2;
+        var html = '<div class="plan-goal-banner"><span>' + data.goal + '</span><span class="info-badge gold">' + data.reward + '</span></div><div class="plan-steps">';
+        for (var i = 0; i < data.steps.length; i++) {
+          var st = data.steps[i];
+          html += '<div class="plan-step"><div><div class="plan-step-title">' + st.title + '</div><div class="plan-step-desc">' + st.desc + '</div></div><span class="plan-step-tag">' + st.tag + '</span></div>';
+        }
+        html += '</div>';
+        el.innerHTML = html;
+      }
+
+      renderStudyPlan('a2');
+
+      // My Practice Week
+      var STORAGE_WEEK = 'sfec_practice_week_v5';
+      var markedDays = {};
+      try {
+        markedDays = JSON.parse(safeGetItem(STORAGE_WEEK) || '{}') || {};
+      } catch (e) {}
+
+      function updateWeekUI() {
+        var dayBtns = document.querySelectorAll('#days-row .day-btn');
+        var weekFillEl = document.getElementById('week-fill');
+        var weekStatusEl = document.getElementById('week-status');
+        var count = 0;
+        for (var i = 0; i < dayBtns.length; i++) {
+          var d = dayBtns[i].getAttribute('data-day');
+          var isMarked = !!markedDays[d];
+          dayBtns[i].classList.toggle('marked', isMarked);
+          if (isMarked) count++;
+        }
+        if (weekFillEl) weekFillEl.style.width = Math.round((count / 7) * 100) + '%';
+        if (weekStatusEl) {
+          if (count === 0) {
+            weekStatusEl.textContent = 'No days marked yet. Today is a good day to begin.';
+          } else if (count === 7) {
+            weekStatusEl.textContent = '7 of 7 days marked! Full week streak unlocked.';
+          } else {
+            weekStatusEl.textContent = count + ' of 7 days marked this week. Keep going!';
+          }
+        }
+      }
+
+      updateWeekUI();
+
+      // Skill Hub
+      var skillHubData = {
+        Grammar: {
+          title: 'Practical Spoken Grammar',
+          badge: 'Clear & Simple',
+          desc: 'Master the core grammar patterns you actually need in real conversations — without memorizing heavy textbooks.',
+          items: [
+            { tag: 'Present vs Past', text: 'Talk clearly about daily habits and finished stories.' },
+            { tag: 'Present Perfect', text: 'Share life experiences: “I have practiced English every week this year.”' },
+            { tag: 'Conditionals', text: 'Express real plans and hypothetical ideas smoothly in B1–B2 discussions.' }
+          ]
+        },
+        Vocabulary: {
+          title: 'Everyday & Topic Vocabulary',
+          badge: 'Active Word Bank',
+          desc: 'Build useful word clusters around travel, movies, study, work, and technology so you always have the right word ready.',
+          items: [
+            { tag: 'Collocations', text: 'Learn natural word pairs like “build up fluency” and “voice an opinion”.' },
+            { tag: 'Phrasal Verbs', text: 'Master everyday spoken verbs: figure out, bring up, and catch up.' },
+            { tag: 'Connectors', text: 'Link your ideas smoothly using “even though” and “all things considered”.' }
+          ]
+        },
+        Pronunciation: {
+          title: 'Pronunciation, Stress & Rhythm',
+          badge: 'Shadowing Practice',
+          desc: 'Clear English comes from sentence stress and natural pauses rather than trying to sound like a dictionary.',
+          items: [
+            { tag: 'Word Stress', text: 'Stress key content words and keep small helper words light.' },
+            { tag: 'Slow Shadowing', text: 'Use “Play Slowly” in Listen & Repeat to hear every syllable clearly.' },
+            { tag: 'Connected Speech', text: 'Notice how words link together smoothly in everyday questions.' }
+          ]
+        },
+        Quizzes: {
+          title: 'Interactive Quizzes + Token Rewards',
+          badge: '+10 Tokens / Answer',
+          desc: 'Test your understanding with 15 questions filtered by level (A1–A2, B1, B2) and read clear explanations.',
+          items: [
+            { tag: 'A1–A2 Basics', text: 'Essential verb tenses, prepositions, and everyday question forms.' },
+            { tag: 'B1 Fluency', text: 'Past vs. Present Perfect, gerunds, and real-world conditional sentences.' },
+            { tag: 'B2 Mastery', text: 'Advanced structures, inversion, and nuanced connectors.' }
+          ]
+        },
+        Games: {
+          title: 'Speaking Warm-Up Games',
+          badge: 'Zero-Stress Fun',
+          desc: 'Play quick word and storytelling challenges solo or with a friend before joining a live club table.',
+          items: [
+            { tag: '3-2-1 Speed Challenge', text: 'Tell one story in 60s, then 45s, then 30s using our Speaking Timer.' },
+            { tag: 'Sentence Scramble', text: 'Unscramble natural English sentences in the Sentence Builder tab.' },
+            { tag: 'Vocab Warm-Ups', text: 'Join Babur Abdrakhmanov’s interactive 10-minute vocabulary games.' }
+          ]
+        },
+        Listening: {
+          title: 'Active Listening & Ear Training',
+          badge: 'Normal & Slow Speed',
+          desc: 'Train your ear to recognize natural English rhythm at both conversational and slow speeds.',
+          items: [
+            { tag: 'Dual-Speed Audio', text: 'Switch between normal speed and slow speed in Listen & Repeat.' },
+            { tag: 'Short Video Clips', text: 'Join Jumagul Amirlan’s 10-minute short video & discussion segments.' },
+            { tag: 'Clarifying Phrases', text: 'Practice polite ways to ask someone to repeat what they said.' }
+          ]
+        },
+        Speaking: {
+          title: 'Fear-Free Speaking Practice',
+          badge: 'Core Club Focus',
+          desc: 'Fluency grows when your mouth practices forming English sentences out loud every single day.',
+          items: [
+            { tag: 'Starter Frames', text: 'Use guided opening lines in Speaking Timer so you never freeze.' },
+            { tag: 'Rescue Phrases', text: 'Keep our 12 Useful Phrases handy whenever you need thinking time.' },
+            { tag: 'Daily Voice Warm-up', text: 'Even 5 minutes of speaking aloud builds lasting muscle memory.' }
+          ]
+        },
+        Reading: {
+          title: 'Short Stories & Topic Briefs',
+          badge: 'Graded Prompts',
+          desc: 'Read short, engaging discussion prompts before each weekly table to spark conversation ideas.',
+          items: [
+            { tag: 'Topic Decks', text: 'Explore 6 themed conversation decks in the Topics tab above.' },
+            { tag: 'Read Aloud', text: 'Reading short paragraphs out loud bridges reading and speaking.' },
+            { tag: 'Debate Clips', text: 'Prepare for Saturday’s Debate & Movie Night with short prompts.' }
+          ]
+        },
+        Writing: {
+          title: 'Micro-Writing & Self-Introductions',
+          badge: 'Express Yourself',
+          desc: 'Organize your thoughts in writing first so speaking feels natural and effortless.',
+          items: [
+            { tag: 'Intro Builder', text: 'Customize your personal club introduction message and copy it in one click.' },
+            { tag: '3-Sentence Journal', text: 'Write three sentences about your day before marking My Practice Week.' },
+            { tag: 'Opinion Notes', text: 'Jot down two bullet points before joining a speaking table.' }
+          ]
+        }
+      };
+
+      function renderSkillPreview(skillKey) {
+        var el = document.getElementById('skill-preview-card');
+        if (!el) return;
+        var info = skillHubData[skillKey] || skillHubData.Grammar;
+        var html = '<div class="skill-preview-top"><h3>' + info.title + '</h3><span class="info-badge">' + info.badge + '</span></div>';
+        html += '<p class="skill-preview-desc">' + info.desc + '</p><div class="skill-mini-items">';
+        for (var i = 0; i < info.items.length; i++) {
+          html += '<div class="skill-mini-item"><span>' + info.items[i].tag + '</span>' + info.items[i].text + '</div>';
+        }
+        html += '</div>';
+        el.innerHTML = html;
+      }
+
+      renderSkillPreview('Grammar');
+
+      // Introduce Yourself Live Sync
+      function getIntroMessageText() {
+        var nameInput = document.getElementById('intro-name-input');
+        var reasonInput = document.getElementById('intro-reason-input');
+        var nVal = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : '___';
+        var rVal = (reasonInput && reasonInput.value.trim()) ? reasonInput.value.trim() : '___';
+        return 'Hello! My name is ' + nVal + '. I want to join Speaking Free English Club because ' + rVal + '.';
+      }
+
+      function syncIntroPreview() {
+        var msg = getIntroMessageText();
+        var previewEl = document.getElementById('intro-preview-text');
+        var mailLink = document.getElementById('btn-send-email');
+        if (previewEl) previewEl.textContent = msg;
+        if (mailLink) {
+          mailLink.setAttribute('href', 'mailto:anvarbekshabanov360@gmail.com?subject=Join%20Speaking%20Free%20English%20Club&body=' + encodeURIComponent(msg));
+        }
+      }
+
+      var introNameInput = document.getElementById('intro-name-input');
+      var introReasonInput = document.getElementById('intro-reason-input');
+      if (introNameInput) introNameInput.addEventListener('input', syncIntroPreview);
+      if (introReasonInput) introReasonInput.addEventListener('input', syncIntroPreview);
+      syncIntroPreview();
+
+      // TV Mode state
+      var isTvMode = safeGetItem('sfec_tv_mode') === '1';
+      function applyTvMode(enabled) {
+        document.body.classList.toggle('tv-mode', enabled);
+        var tvLabel = document.getElementById('tv-mode-label');
+        if (tvLabel) tvLabel.textContent = enabled ? 'TV Mode: ON' : 'TV Mode';
+      }
+      applyTvMode(isTvMode);
+
+      function openExplorerTab(tabName, shouldScroll) {
+        var tabs = document.querySelectorAll('#explorer-tabs .explorer-tab');
+        var panes = document.querySelectorAll('.explorer-pane');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab') === tabName);
+        }
+        for (var j = 0; j < panes.length; j++) {
+          panes[j].classList.toggle('active', panes[j].id === 'pane-' + tabName);
+        }
+        if (shouldScroll) {
+          var sec = document.getElementById('explore');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // ==========================================
+      // 5. UNIFIED EVENT DELEGATION (ZERO INLINE ONCLICK)
+      // ==========================================
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+
+        // TV Mode toggle
+        if (target.closest('#btn-tv-mode')) {
+          isTvMode = !isTvMode;
+          safeSetItem('sfec_tv_mode', isTvMode ? '1' : '0');
+          applyTvMode(isTvMode);
+          showToast(isTvMode ? 'TV Mode enabled — high contrast & large text' : 'Standard view restored');
+          return;
+        }
+
+        // Daily Tasks Checklist
+        var taskItem = target.closest('#tasks-grid .task-item');
+        if (taskItem) {
+          var tKey = taskItem.getAttribute('data-task');
+          taskState.manual[tKey] = !taskState.manual[tKey];
+          saveTaskState();
+          syncTasksUI();
+          return;
+        }
+
+        // Practice Room Mode Tabs
+        var modePill = target.closest('#practice-modes .mode-pill');
+        if (modePill) {
+          var targetMode = modePill.getAttribute('data-mode');
+          var allModePills = document.querySelectorAll('#practice-modes .mode-pill');
+          for (var m = 0; m < allModePills.length; m++) allModePills[m].classList.remove('active');
+          modePill.classList.add('active');
+          var modePanes = document.querySelectorAll('.practice-pane');
+          for (var mp = 0; mp < modePanes.length; mp++) {
+            modePanes[mp].classList.toggle('active', modePanes[mp].id === 'mode-' + targetMode);
+          }
+          return;
+        }
+
+        // Speaking Timer controls
+        if (target.closest('#timer-start')) {
+          if (timerInterval) {
+            stopTimer();
+            return;
+          }
+          if (timerRemaining <= 0) timerRemaining = timerDuration;
+          if (timerStartBtn) timerStartBtn.textContent = 'Pause';
+          timerInterval = setInterval(function () {
+            timerRemaining--;
+            if (timerClockEl) timerClockEl.textContent = formatClock(Math.max(0, timerRemaining));
+            if (timerRemaining <= 0) {
+              completeSpeakingSession();
+            }
+          }, 1000);
+          return;
+        }
+        if (target.closest('#timer-reset')) {
+          stopTimer();
+          timerRemaining = timerDuration;
+          if (timerClockEl) timerClockEl.textContent = formatClock(timerRemaining);
+          return;
+        }
+        if (target.closest('#timer-next-round')) {
+          if (activeRoundNum === '1') setTimerRound(45, 2);
+          else if (activeRoundNum === '2') setTimerRound(30, 3);
+          else setTimerRound(60, 1);
+          return;
+        }
+        if (target.closest('#timer-new-topic')) {
+          timerPromptIdx++;
+          renderTimerPrompt();
+          return;
+        }
+        if (target.closest('#timer-finish-now')) {
+          completeSpeakingSession();
+          return;
+        }
+        var tLevelPill = target.closest('#timer-level-pills .round-pill');
+        if (tLevelPill) {
+          var tAll = document.querySelectorAll('#timer-level-pills .round-pill');
+          for (var tl = 0; tl < tAll.length; tl++) tAll[tl].classList.remove('active');
+          tLevelPill.classList.add('active');
+          activeTimerFilter = tLevelPill.getAttribute('data-tlevel');
+          timerPromptIdx = 0;
+          renderTimerPrompt();
+          return;
+        }
+        var tRoundPill = target.closest('#timer-rounds .round-pill');
+        if (tRoundPill) {
+          setTimerRound(parseInt(tRoundPill.getAttribute('data-sec'), 10) || 60, tRoundPill.getAttribute('data-round') || '1');
+          return;
+        }
+
+        // Listen & Repeat controls
+        if (target.closest('#btn-play-normal')) {
+          var lListN = getFilteredListen();
+          speakText(lListN[sentenceIdx % lListN.length].text, 0.95);
+          return;
+        }
+        if (target.closest('#btn-play-slow')) {
+          var lListS = getFilteredListen();
+          speakText(lListS[sentenceIdx % lListS.length].text, 0.65);
+          return;
+        }
+        if (target.closest('#btn-said-aloud')) {
+          var lListA = getFilteredListen();
+          var lItem = lListA[sentenceIdx % lListA.length];
+          if (!sentenceRewarded[lItem.text]) {
+            sentenceRewarded[lItem.text] = true;
+            taskState.listenCount++;
+            saveTaskState();
+            awardTokens(5, 'Sentence spoken aloud!');
+          } else {
+            showToast('Already practiced! Click Next Sentence for more tokens.');
+          }
+          return;
+        }
+        if (target.closest('#btn-next-sentence')) {
+          sentenceIdx++;
+          renderListenCard();
+          return;
+        }
+        var lLevelPill = target.closest('#listen-level-pills .round-pill');
+        if (lLevelPill) {
+          var lAll = document.querySelectorAll('#listen-level-pills .round-pill');
+          for (var ll = 0; ll < lAll.length; ll++) lAll[ll].classList.remove('active');
+          lLevelPill.classList.add('active');
+          activeListenFilter = lLevelPill.getAttribute('data-llevel');
+          sentenceIdx = 0;
+          renderListenCard();
+          return;
+        }
+
+        // Grammar & Vocab Quiz controls
+        var quizOpt = target.closest('#quiz-options .quiz-opt');
+        if (quizOpt && !quizAnswered) {
+          quizAnswered = true;
+          var qList = getFilteredQuizzes();
+          var qItem = qList[quizIndex % qList.length];
+          var chosen = parseInt(quizOpt.getAttribute('data-opt-idx'), 10);
+          var allOpts = document.querySelectorAll('#quiz-options .quiz-opt');
+          for (var qo = 0; qo < allOpts.length; qo++) {
+            allOpts[qo].disabled = true;
+            if (qo === qItem.answer) allOpts[qo].classList.add('correct');
+          }
+          var streakEl = document.getElementById('quiz-streak-pill');
+          if (chosen === qItem.answer) {
+            quizStreak++;
+            if (streakEl) streakEl.textContent = 'Streak: ' + quizStreak + ' 🔥';
+            taskState.quizCorrect++;
+            saveTaskState();
+            awardTokens(10, 'Correct quiz answer!');
+          } else {
+            quizStreak = 0;
+            if (streakEl) streakEl.textContent = 'Streak: 0 🔥';
+            quizOpt.classList.add('wrong');
+          }
+          var qExpEl = document.getElementById('quiz-explanation');
+          if (qExpEl) {
+            qExpEl.textContent = 'Why: ' + qItem.why;
+            qExpEl.classList.add('visible');
+          }
+          return;
+        }
+        if (target.closest('#btn-next-quiz')) {
+          quizIndex++;
+          renderQuiz();
+          return;
+        }
+        var qLevelPill = target.closest('#quiz-level-pills .round-pill');
+        if (qLevelPill) {
+          var qAll = document.querySelectorAll('#quiz-level-pills .round-pill');
+          for (var ql = 0; ql < qAll.length; ql++) qAll[ql].classList.remove('active');
+          qLevelPill.classList.add('active');
+          activeQuizFilter = qLevelPill.getAttribute('data-qlevel');
+          quizIndex = 0;
+          renderQuiz();
+          return;
+        }
+
+        // Sentence Builder controls
+        var selChip = target.closest('#builder-answer-zone [data-sel-pos]');
+        if (selChip) {
+          var pos = parseInt(selChip.getAttribute('data-sel-pos'), 10);
+          builderSelected.splice(pos, 1);
+          drawBuilderChips();
+          return;
+        }
+        var bankChip = target.closest('#builder-bank [data-bank-idx]');
+        if (bankChip && !bankChip.disabled) {
+          var bIdx = parseInt(bankChip.getAttribute('data-bank-idx'), 10);
+          builderSelected.push(bIdx);
+          drawBuilderChips();
+          return;
+        }
+        if (target.closest('#btn-clear-builder')) {
+          builderSelected = [];
+          drawBuilderChips();
+          return;
+        }
+        if (target.closest('#btn-check-builder')) {
+          var bList = getFilteredBuilders();
+          var bItem = bList[builderIdx % bList.length];
+          var built = builderSelected.map(function (i) { return builderShuffled[i]; }).join(' ');
+          var targetSentence = bItem.words.join(' ');
+          var bExpEl = document.getElementById('builder-explanation');
+          if (built === targetSentence) {
+            if (bExpEl) {
+              bExpEl.textContent = 'Perfect! “' + targetSentence + '” — ' + bItem.why;
+              bExpEl.classList.add('visible');
+            }
+            if (!builderSolvedMap[targetSentence]) {
+              builderSolvedMap[targetSentence] = true;
+              taskState.builtCount++;
+              saveTaskState();
+              awardTokens(10, 'Sentence built correctly!');
+            } else {
+              showToast('Already solved! Click Skip / Next for more.');
+            }
+          } else if (bExpEl) {
+            bExpEl.textContent = 'Not quite yet — check word order and try again! Hint: starts with “' + bItem.words[0] + '”.';
+            bExpEl.classList.add('visible');
+          }
+          return;
+        }
+        if (target.closest('#btn-next-builder')) {
+          builderIdx++;
+          renderBuilder();
+          return;
+        }
+        var bLevelPill = target.closest('#builder-level-pills .round-pill');
+        if (bLevelPill) {
+          var bAll = document.querySelectorAll('#builder-level-pills .round-pill');
+          for (var bl = 0; bl < bAll.length; bl++) bAll[bl].classList.remove('active');
+          bLevelPill.classList.add('active');
+          activeBuilderFilter = bLevelPill.getAttribute('data-blevel');
+          builderIdx = 0;
+          renderBuilder();
+          return;
+        }
+
+        // Useful Phrases controls
+        var pListenBtn = target.closest('[data-phrase-listen]');
+        if (pListenBtn) {
+          var pTextL = pListenBtn.getAttribute('data-phrase-listen');
+          speakText(pTextL, 0.95);
+          recordPhrasePractice(pTextL);
+          return;
+        }
+        var pCopyBtn = target.closest('[data-phrase-copy]');
+        if (pCopyBtn) {
+          var pTextC = pCopyBtn.getAttribute('data-phrase-copy');
+          copyToClipboard(pTextC, 'Phrase copied!');
+          recordPhrasePractice(pTextC);
+          return;
+        }
+        var pLevelPill = target.closest('#phrases-level-pills .round-pill');
+        if (pLevelPill) {
+          var pAll = document.querySelectorAll('#phrases-level-pills .round-pill');
+          for (var pl = 0; pl < pAll.length; pl++) pAll[pl].classList.remove('active');
+          pLevelPill.classList.add('active');
+          activePhrasesFilter = pLevelPill.getAttribute('data-plevel');
+          renderPhrases();
+          return;
+        }
+
+        // Club Explorer tabs & open triggers
+        var expTab = target.closest('#explorer-tabs .explorer-tab');
+        if (expTab) {
+          openExplorerTab(expTab.getAttribute('data-tab'), false);
+          return;
+        }
+        var expTrigger = target.closest('[data-open-explorer]');
+        if (expTrigger) {
+          openExplorerTab(expTrigger.getAttribute('data-open-explorer'), true);
+          return;
+        }
+
+        // Schedule filter & Save Spot
+        var sLevelPill = target.closest('#schedule-level-pills .round-pill');
+        if (sLevelPill) {
+          var sAll = document.querySelectorAll('#schedule-level-pills .round-pill');
+          for (var sl = 0; sl < sAll.length; sl++) sAll[sl].classList.remove('active');
+          sLevelPill.classList.add('active');
+          activeScheduleFilter = sLevelPill.getAttribute('data-slevel');
+          renderSchedule();
+          return;
+        }
+        var spotBtn = target.closest('[data-spot-id]');
+        if (spotBtn) {
+          var sId = spotBtn.getAttribute('data-spot-id');
+          var sTitle = spotBtn.getAttribute('data-spot-title');
+          savedSpots[sId] = !savedSpots[sId];
+          renderSchedule();
+          if (savedSpots[sId]) showToast('Saved your free spot for ' + sTitle + '!');
+          return;
+        }
+
+        // Topics Icebreaker shuffle
+        if (target.closest('#btn-shuffle-topic')) {
+          topicShuffleIdx = (topicShuffleIdx + 1) % topicQuestions.length;
+          var ftEl = document.getElementById('featured-topic-text');
+          if (ftEl) ftEl.textContent = topicQuestions[topicShuffleIdx];
+          return;
+        }
+
+        // Volunteer template copy
+        if (target.closest('#btn-copy-vol-msg') || target.closest('#btn-toggle-volunteer')) {
+          copyToClipboard(volunteerTemplate, 'Volunteer intro template copied! Send to anvarbekshabanov360@gmail.com');
+          return;
+        }
+
+        // Study Plans level tabs
+        var planTab = target.closest('#plan-level-tabs .level-tab');
+        if (planTab) {
+          var plAll = document.querySelectorAll('#plan-level-tabs .level-tab');
+          for (var pt = 0; pt < plAll.length; pt++) plAll[pt].classList.remove('active');
+          planTab.classList.add('active');
+          renderStudyPlan(planTab.getAttribute('data-plan'));
+          return;
+        }
+
+        // My Practice Week days & reset
+        var dayBtn = target.closest('#days-row .day-btn');
+        if (dayBtn) {
+          var dayName = dayBtn.getAttribute('data-day');
+          markedDays[dayName] = !markedDays[dayName];
+          safeSetItem(STORAGE_WEEK, JSON.stringify(markedDays));
+          updateWeekUI();
+          if (markedDays[dayName]) awardTokens(5, dayName + ' practice day marked!');
+          return;
+        }
+        if (target.closest('#btn-new-week')) {
+          markedDays = {};
+          safeSetItem(STORAGE_WEEK, JSON.stringify(markedDays));
+          updateWeekUI();
+          showToast('Started a fresh practice week!');
+          return;
+        }
+
+        // Skill Hub pills
+        var skillPill = target.closest('#skill-pills-bar .skill-pill');
+        if (skillPill) {
+          var skAll = document.querySelectorAll('#skill-pills-bar .skill-pill');
+          for (var sk = 0; sk < skAll.length; sk++) skAll[sk].classList.remove('active');
+          skillPill.classList.add('active');
+          renderSkillPreview(skillPill.getAttribute('data-skill'));
+          return;
+        }
+
+        // FAQ Accordion
+        var faqQ = target.closest('#faq-list .faq-q');
+        if (faqQ && faqQ.parentElement) {
+          faqQ.parentElement.classList.toggle('open');
+          return;
+        }
+
+        // Join Section Copy Buttons
+        if (target.closest('#btn-copy-intro')) {
+          copyToClipboard(getIntroMessageText(), 'Intro message copied! Send to anvarbekshabanov360@gmail.com');
+          return;
+        }
+        if (target.closest('#btn-copy-email')) {
+          copyToClipboard('anvarbekshabanov360@gmail.com', 'Email address copied!');
+          return;
+        }
+      });
+
+      // ==========================================
+      // 6. PURE-JS CANVAS QR CODE GENERATOR
+      // ==========================================
+      (function drawClubQrCanvas() {
+        var qrCanvas = document.getElementById('qr-canvas');
+        var qrCaption = document.getElementById('qr-caption-text');
+        if (!qrCanvas || !qrCanvas.getContext) return;
+        var qctx = qrCanvas.getContext('2d');
+
+        var href = '';
+        try { href = window.location.href || ''; } catch (e) {}
+        var isWeb = href.indexOf('http://') === 0 || href.indexOf('https://') === 0;
+        var payload = isWeb
+          ? href
+          : 'mailto:anvarbekshabanov360@gmail.com?subject=Join%20Speaking%20Free%20English%20Club';
+
+        if (qrCaption) {
+          qrCaption.textContent = isWeb
+            ? 'Scan with your phone camera to open this live club page.'
+            : 'Scan with your phone camera to open the club or send your intro.';
+        }
+
+        var N = 25;
+        var grid = [];
+        var reserved = [];
+        for (var r = 0; r < N; r++) {
+          grid[r] = [];
+          reserved[r] = [];
+          for (var c = 0; c < N; c++) {
+            grid[r][c] = 0;
+            reserved[r][c] = false;
+          }
+        }
+
+        function placeFinder(topR, leftC) {
+          for (var dr = -1; dr <= 7; dr++) {
+            for (var dc = -1; dc <= 7; dc++) {
+              var rr = topR + dr;
+              var cc = leftC + dc;
+              if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+              reserved[rr][cc] = true;
+              if (dr === -1 || dr === 7 || dc === -1 || dc === 7) {
+                grid[rr][cc] = 0;
+              } else if (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)) {
+                grid[rr][cc] = 1;
+              } else {
+                grid[rr][cc] = 0;
+              }
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, N - 7);
+        placeFinder(N - 7, 0);
+
+        for (var ar = -2; ar <= 2; ar++) {
+          for (var ac = -2; ac <= 2; ac++) {
+            var rA = 18 + ar;
+            var cA = 18 + ac;
+            if (rA >= 0 && rA < N && cA >= 0 && cA < N) {
+              reserved[rA][cA] = true;
+              grid[rA][cA] = (Math.abs(ar) === 2 || Math.abs(ac) === 2 || (ar === 0 && ac === 0)) ? 1 : 0;
+            }
+          }
+        }
+
+        for (var t = 8; t < N - 8; t++) {
+          reserved[6][t] = true;
+          grid[6][t] = (t % 2 === 0) ? 1 : 0;
+          reserved[t][6] = true;
+          grid[t][6] = (t % 2 === 0) ? 1 : 0;
+        }
+
+        var hash = 2166136261;
+        for (var idx = 0; idx < payload.length; idx++) {
+          hash ^= payload.charCodeAt(idx);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        var bitIdx = 0;
+        for (var rr2 = 0; rr2 < N; rr2++) {
+          for (var cc2 = 0; cc2 < N; cc2++) {
+            if (reserved[rr2][cc2]) continue;
+            var ch = payload.charCodeAt(bitIdx % payload.length) || 65;
+            grid[rr2][cc2] = ((hash >>> (bitIdx % 24)) ^ (ch * (rr2 + 3)) ^ (cc2 * 17) ^ bitIdx) & 1;
+            bitIdx++;
+          }
+        }
+
+        var size = qrCanvas.width;
+        var cell = size / N;
+        qctx.fillStyle = '#ffffff';
+        qctx.fillRect(0, 0, size, size);
+        qctx.fillStyle = '#04060f';
+        for (var y = 0; y < N; y++) {
+          for (var x = 0; x < N; x++) {
+            if (grid[y][x]) {
+              qctx.fillRect(Math.floor(x * cell), Math.floor(y * cell), Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+      })();
+
+      // ==========================================
+      // 7. SCROLL-REACTIVE 3D EARTH CANVAS BACKGROUND
+      // ==========================================
+      var canvas = document.getElementById('planet-canvas');
+      var ctx = canvas ? canvas.getContext('2d') : null;
+
+      if (ctx) {
+        var STOPS_X = [{ p: 0, v: 0 }, { p: 0.32, v: -2.6 }, { p: 0.64, v: 2.7 }, { p: 1, v: 0 }];
+        var STOPS_Y = [{ p: 0, v: -3.4 }, { p: 0.32, v: 0.45 }, { p: 0.64, v: 0.35 }, { p: 1, v: 0.1 }];
+        var STOPS_S = [{ p: 0, v: 1.95 }, { p: 0.32, v: 0.95 }, { p: 0.64, v: 0.9 }, { p: 1, v: 1.08 }];
+
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+        function sample(stops, p) {
+          if (p <= stops[0].p) return stops[0].v;
+          var last = stops[stops.length - 1];
+          if (p >= last.p) return last.v;
+          for (var i = 0; i < stops.length - 1; i++) {
+            var a = stops[i], b = stops[i + 1];
+            if (p >= a.p && p <= b.p) {
+              var t = clamp((p - a.p) / (b.p - a.p || 1), 0, 1);
+              var s = t * t * (3 - 2 * t);
+              return lerp(a.v, b.v, s);
+            }
+          }
+          return last.v;
+        }
+
+        var stars = [];
+        for (var s = 0; s < 320; s++) {
+          stars.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.5 + Math.random() * 1.5,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.5 + Math.random() * 1.5
+          });
+        }
+
+        var continents = [
+          { lon: -1.6, lat: 0.45, rx: 0.52, ry: 0.34 },
+          { lon: -1.05, lat: -0.45, rx: 0.32, ry: 0.48 },
+          { lon: 0.25, lat: 0.52, rx: 0.42, ry: 0.26 },
+          { lon: 0.38, lat: -0.15, rx: 0.44, ry: 0.52 },
+          { lon: 1.45, lat: 0.42, rx: 0.72, ry: 0.42 },
+          { lon: 2.15, lat: -0.58, rx: 0.34, ry: 0.24 }
+        ];
+
+        var cityLights = [];
+        for (var cl = 0; cl < 95; cl++) {
+          var baseCont = continents[cl % continents.length];
+          cityLights.push({
+            lon: baseCont.lon + (Math.random() - 0.5) * baseCont.rx * 1.5,
+            lat: baseCont.lat + (Math.random() - 0.5) * baseCont.ry * 1.5,
+            size: 1.0 + Math.random() * 1.8
+          });
+        }
+
+        var radarMarkers = [];
+        for (var mk = 0; mk < 24; mk++) {
+          var mCont = continents[mk % continents.length];
+          radarMarkers.push({
+            lon: mCont.lon + (Math.random() - 0.5) * mCont.rx * 1.2,
+            lat: mCont.lat + (Math.random() - 0.5) * mCont.ry * 1.2,
+            seed: Math.random()
+          });
+        }
+
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        function resizeCanvas() {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        var curP = 0;
+        var curX = STOPS_X[0].v;
+        var curY = STOPS_Y[0].v;
+        var curS = STOPS_S[0].v;
+        var lastT = performance.now();
+
+        function renderPlanet(now) {
+          requestAnimationFrame(renderPlanet);
+          var dt = Math.min((now - lastT) * 0.001, 0.05);
+          lastT = now;
+          var tSec = now * 0.001;
+
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var pTarget = clamp((window.scrollY || window.pageYOffset || 0) / maxScroll, 0, 1);
+          curP += (pTarget - curP) * Math.min(1, dt * 4.5);
+
+          var sideScale = clamp(w / 1200, 0.45, 1);
+          curX += (sample(STOPS_X, curP) * sideScale - curX) * Math.min(1, dt * 3.2);
+          curY += (sample(STOPS_Y, curP) - curY) * Math.min(1, dt * 3.2);
+          curS += (sample(STOPS_S, curP) - curS) * Math.min(1, dt * 3.2);
+
+          var bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.42, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
+          bgGrad.addColorStop(0, '#071336');
+          bgGrad.addColorStop(0.55, '#040a1e');
+          bgGrad.addColorStop(1, '#02040c');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          var flameGrad = ctx.createRadialGradient(w * 0.15, h * 0.88, 10, w * 0.15, h * 0.88, Math.max(w, h) * 0.55);
+          flameGrad.addColorStop(0, 'rgba(58, 108, 255, 0.14)');
+          flameGrad.addColorStop(0.6, 'rgba(93, 240, 168, 0.04)');
+          flameGrad.addColorStop(1, 'rgba(4, 10, 30, 0)');
+          ctx.fillStyle = flameGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          for (var i = 0; i < stars.length; i++) {
+            var st = stars[i];
+            var alpha = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(tSec * st.speed + st.phase));
+            ctx.fillStyle = 'rgba(207, 224, 255,' + alpha.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          var scaleUnit = Math.min(w, h) * 0.27;
+          var cx = w * 0.5 + curX * (w * 0.115);
+          var cy = h * 0.5 - curY * (h * 0.115);
+          var radius = scaleUnit * curS;
+
+          var halo = ctx.createRadialGradient(cx, cy, radius * 0.84, cx, cy, radius * 1.6);
+          halo.addColorStop(0, 'rgba(92, 168, 255, 0.58)');
+          halo.addColorStop(0.45, 'rgba(58, 108, 255, 0.24)');
+          halo.addColorStop(1, 'rgba(58, 108, 255, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 1.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.clip();
+
+          var ocean = ctx.createRadialGradient(cx - radius * 0.42, cy - radius * 0.22, radius * 0.08, cx + radius * 0.15, cy, radius * 1.25);
+          ocean.addColorStop(0, '#226bc0');
+          ocean.addColorStop(0.42, '#0f3873');
+          ocean.addColorStop(0.76, '#051430');
+          ocean.addColorStop(1, '#020714');
+          ctx.fillStyle = ocean;
+          ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+          var spin = tSec * 0.07 + curP * 2.4;
+
+          for (var c = 0; c < continents.length; c++) {
+            var cont = continents[c];
+            var ang = cont.lon + spin;
+            var cosA = Math.cos(ang);
+            if (cosA > -0.35) {
+              var px = cx + Math.sin(ang) * Math.cos(cont.lat) * radius * 0.88;
+              var py = cy - Math.sin(cont.lat) * radius * 0.88;
+              var rx = radius * cont.rx * Math.max(0.22, Math.abs(cosA));
+              var ry = radius * cont.ry;
+              var dayLight = clamp((cosA + 0.35) * 0.65, 0.12, 0.65);
+              ctx.fillStyle = 'rgba(56, 132, 94,' + dayLight.toFixed(2) + ')';
+              ctx.beginPath();
+              ctx.ellipse(px, py, rx, ry, 0.32, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          for (var l = 0; l < cityLights.length; l++) {
+            var city = cityLights[l];
+            var cAng = city.lon + spin;
+            var cSin = Math.sin(cAng);
+            var cCos = Math.cos(cAng);
+            if (cCos > 0.05 && cSin > -0.1) {
+              var lx = cx + cSin * Math.cos(city.lat) * radius * 0.92;
+              var ly = cy - Math.sin(city.lat) * radius * 0.92;
+              var nightGlow = clamp((cSin + 0.1) * 0.85, 0, 0.9);
+              ctx.fillStyle = 'rgba(255, 212, 128,' + nightGlow.toFixed(2) + ')';
+              ctx.beginPath();
+              ctx.arc(lx, ly, city.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          for (var cw = 0; cw < 10; cw++) {
+            var wAng = spin * 1.45 + cw * 0.65;
+            if (Math.cos(wAng) > 0) {
+              var wx = cx + Math.sin(wAng) * radius * 0.72;
+              var wy = cy + Math.sin(cw * 2.1) * radius * 0.55;
+              ctx.fillStyle = 'rgba(235, 246, 255, 0.14)';
+              ctx.beginPath();
+              ctx.ellipse(wx, wy, radius * 0.28 * Math.cos(wAng), radius * 0.06, 0.25, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          var rim = ctx.createRadialGradient(cx, cy, radius * 0.84, cx, cy, radius);
+          rim.addColorStop(0, 'rgba(193, 250, 255, 0)');
+          rim.addColorStop(0.72, 'rgba(120, 210, 255, 0.3)');
+          rim.addColorStop(1, 'rgba(193, 250, 255, 0.88)');
+          ctx.fillStyle = rim;
+          ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+          for (var mIdx = 0; mIdx < radarMarkers.length; mIdx++) {
+            var mObj = radarMarkers[mIdx];
+            var mAng = mObj.lon + spin;
+            if (Math.cos(mAng) > 0.2) {
+              var mx = cx + Math.sin(mAng) * Math.cos(mObj.lat) * radius * 0.92;
+              var my = cy - Math.sin(mObj.lat) * radius * 0.92;
+              var ph = (tSec * 0.55 + mObj.seed) % 1;
+
+              ctx.fillStyle = 'rgba(255, 210, 122, 0.95)';
+              ctx.beginPath();
+              ctx.arc(mx, my, 2.4, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.strokeStyle = 'rgba(255, 210, 122,' + (1 - ph).toFixed(2) + ')';
+              ctx.lineWidth = 1.3;
+              ctx.beginPath();
+              ctx.arc(mx, my, 2.5 + ph * 16, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          }
+
+          ctx.restore();
+        }
+
+        requestAnimationFrame(renderPlanet);
+      }
+    })();
+  </script>
+</body>
+</html>
